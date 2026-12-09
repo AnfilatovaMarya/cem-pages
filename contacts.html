@@ -312,7 +312,9 @@
 
         </div>
 
-<!-- Вопрос / Ответ — компонент главной страницы (faq.css + faq.js из шаблона): по 4 вопроса, стрелки листают страницы -->
+<!-- ================= Полоса: «Вопрос / Ответ» и обратная связь | новости ================= -->
+        <div class="band page-columns ct-band"><div class="band__main page-body">
+          <!-- Вопрос / Ответ — компонент главной страницы (faq.css + faq.js из шаблона): по 4 вопроса, стрелки листают страницы -->
         <section data-block="faq" class="faq ct-faq" aria-labelledby="faq-title" data-faq data-faq-page-size="4" data-faq-mobile-page-size="5">
           <div class="section-head">
             <h2 class="title-xl" id="faq-title">Вопрос / Ответ</h2>
@@ -356,41 +358,38 @@
             </details>
           </div>
         </section>
+          <!-- Обратная связь: градиентная карточка + форма с подсказками над крупными полями (как запись на странице клиники) -->
+          <section data-block="contacts-write" class="ct-write2" id="contacts" aria-labelledby="ct-write-title">
+            <div class="ct-write2__card">
+              <h2 class="ct-write2__title" id="ct-write-title">Не&nbsp;нашли ответ на&nbsp;свой вопрос?</h2>
+              <p class="ct-write2__stat"><b>2&nbsp;часа</b><span>Ответим на&nbsp;почту или перезвоним&nbsp;— как вам удобнее</span></p>
+            </div>
+            <form class="form ct-write2__form" data-form novalidate action="https://alliancefit.online/api/request/" method="post" aria-labelledby="ct-write-title"><input type="hidden" name="sessid" value=""><!-- sessid подставляет Bitrix -->
+              <div class="visually-hidden" aria-hidden="true" inert><label for="fb-hp">Оставьте это поле пустым</label><input id="fb-hp" name="cem_hp" type="text" tabindex="-1" autocomplete="off"></div>
+              <div class="ct-write2__fields">
+                <div class="ct-pair"><p class="ct-say" aria-hidden="true">Здравствуйте! Меня зовут</p><div class="field ct-field"><input class="field__control" id="fb-name" name="name" type="text" autocomplete="name" required placeholder=" " aria-describedby="fb-name-error" maxlength="100"><label class="field__label" for="fb-name">Имя<span class="ct-field__req" aria-hidden="true">*</span></label><p class="field__error" id="fb-name-error" hidden></p></div></div>
+                <div class="ct-pair"><p class="ct-say" aria-hidden="true">Перезвоните мне по&nbsp;номеру</p><div class="field ct-field"><input class="field__control" id="fb-phone" name="phone" type="tel" autocomplete="tel" required inputmode="tel" data-phone-mask placeholder=" " aria-describedby="fb-phone-error"><label class="field__label" for="fb-phone">Телефон<span class="ct-field__req" aria-hidden="true">*</span></label><p class="field__error" id="fb-phone-error" hidden></p></div></div>
+                <div class="ct-pair ct-pair--wide"><p class="ct-say" aria-hidden="true">Или ответьте на&nbsp;почту</p><div class="field ct-field"><input class="field__control" id="fb-email" name="email" type="email" autocomplete="email" required placeholder=" " aria-describedby="fb-email-error" maxlength="254"><label class="field__label" for="fb-email">Email<span class="ct-field__req" aria-hidden="true">*</span></label><p class="field__error" id="fb-email-error" hidden></p></div></div>
+                <div class="ct-pair ct-pair--wide"><p class="ct-say" aria-hidden="true">Мой вопрос</p><div class="field ct-field ct-field--area field--textarea"><textarea class="field__control" id="fb-message" name="message" rows="3" placeholder=" " aria-describedby="fb-message-error" maxlength="2000"></textarea><label class="field__label" for="fb-message">Вопрос или предложение</label><p class="field__error" id="fb-message-error" hidden></p></div></div>
+              </div>
+              <div class="ct-write2__row">
+                <button class="btn btn--primary ct-write2__submit" type="submit" data-loading-text="Отправляем…">Отправить вопрос</button>
+                <div class="form-consents ct-write2__consent" role="group" aria-label="Обязательные соглашения"><div class="checkbox"><input class="checkbox__input" id="fb-consent-privacy" name="privacy_consent" type="checkbox" value="Y" required aria-describedby="fb-consent-privacy-error"><label class="checkbox__label" for="fb-consent-privacy"><span class="checkbox__box"><img class="checkbox__check" src="img/consent-checked.svg" alt="" aria-hidden="true"></span><span class="checkbox__text">Я принимаю <a class="checkbox__link ul" href="https://alliancefit.online/local/templates/cem/assets/documents/privacy-policy.pdf" target="_blank" rel="noopener">Политику конфиденциальности</a></span></label><p class="field__error" id="fb-consent-privacy-error" hidden></p></div><div class="checkbox"><input class="checkbox__input" id="fb-consent" name="consent" type="checkbox" value="Y" required aria-describedby="fb-consent-error"><label class="checkbox__label" for="fb-consent"><span class="checkbox__box"><img class="checkbox__check" src="img/consent-checked.svg" alt="" aria-hidden="true"></span><span class="checkbox__text">Я принимаю <a class="checkbox__link ul" href="https://alliancefit.online/local/templates/cem/assets/documents/personal-data-processing.pdf" target="_blank" rel="noopener">Правила обработки персональных данных</a></span></label><p class="field__error" id="fb-consent-error" hidden></p></div></div>
+              </div>
+              <p class="form__error" data-form-error role="alert" hidden></p>
+            </form>
+          </section>
+        </div><aside class="band__aside page-aside ct-band__aside" aria-label="Новости">
+          <!-- Новости — примеры, заменить на ленту новостей -->
+          <section data-block="news" class="aside-block news ct-news" aria-labelledby="ct-news-title" data-carousel>
+            <div class="aside-block__head">
+              <h2 class="aside-block__title" id="ct-news-title">Новости</h2><a class="more-link" href="https://alliancefit.online/news/"><span class="ul">/ Все новости</span></a>
+            </div>
+            <ul class="aside-block__list track" data-carousel-track><li class="media-card"><a class="media-card__link" href="https://alliancefit.online/news/"><img class="media-card__img" src="img/clinic/space-reception.jpg" alt="" width="1600" height="949" loading="lazy" decoding="async"><span class="media-card__title">В ЦЭМ открылся кабинет детского невролога</span><svg class="icon icon--arrow" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></li><li class="media-card"><a class="media-card__link" href="https://alliancefit.online/news/"><img class="media-card__img" src="img/clinic/infra-operating-2.jpg" alt="" width="1800" height="1200" loading="lazy" decoding="async"><span class="media-card__title">Хирургия одного дня: новые операционные на 4 этаже</span><svg class="icon icon--arrow" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></li><li class="media-card"><a class="media-card__link" href="https://alliancefit.online/news/"><img class="media-card__img" src="img/clinic/infra-operating.jpg" alt="" width="1635" height="2200" loading="lazy" decoding="async"><span class="media-card__title">Как подготовиться к МРТ: памятка для пациентов</span><svg class="icon icon--arrow" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></li><li class="media-card"><a class="media-card__link" href="https://alliancefit.online/news/"><img class="media-card__img" src="img/clinic/case-neuro.jpg" alt="" width="842" height="472" loading="lazy" decoding="async"><span class="media-card__title">Головная боль: когда пора к неврологу</span><svg class="icon icon--arrow" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></li></ul>
+            <div class="dots" data-carousel-dots aria-hidden="true"></div>
+          </section>
+        </aside></div>
 
-<!-- Обратная связь — в стиле блока миссии: слева градиентная карточка, справа форма шаблона (.form.feedback) -->
-        <section data-block="contacts-write" class="ct-write" id="contacts" aria-labelledby="ct-write-title">
-          <div class="ct-write__card">
-            <p class="about-mission__label">Обратная связь</p>
-            <div class="ct-write__body">
-              <h2 class="about-mission__lead" id="ct-write-title">Не&nbsp;нашли ответ на&nbsp;свой вопрос?</h2>
-              <p class="about-mission__text">Напишите&nbsp;— передадим обращение нужному специалисту и&nbsp;ответим удобным для&nbsp;вас способом.</p>
-              <ul class="ct-write__facts">
-                <li><b>2&nbsp;часа</b><span>среднее время ответа</span></li>
-                <li><b>7&nbsp;дней</b><span>в&nbsp;неделю на&nbsp;связи</span></li>
-              </ul>
-            </div>
-          </div>
-          <form class="form feedback" data-form="" novalidate="" action="https://alliancefit.online/api/request/" method="post" aria-labelledby="feedback-title"><input type="hidden" name="sessid" value=""><!-- sessid подставляет Bitrix -->
-            <div class="visually-hidden" aria-hidden="true" inert=""><label for="fb-hp">Оставьте это поле
-                пустым</label><input id="fb-hp" name="cem_hp" type="text" tabindex="-1" autocomplete="off"></div>
-            <h3 class="title-md feedback__title" id="feedback-title">Форма обратной связи</h3>
-            <div class="field field--light"><input class="field__control" id="fb-name" name="name" type="text" autocomplete="name" required="" placeholder=" " aria-describedby="fb-name-error" maxlength="100"><label class="field__label" for="fb-name">Ваше имя<span class="field__req">*</span></label>
-              <p class="field__error" id="fb-name-error" hidden=""></p>
-            </div>
-            <div class="field field--light"><input class="field__control" id="fb-phone" name="phone" type="tel" autocomplete="tel" required="" inputmode="tel" data-phone-mask="" placeholder=" " aria-describedby="fb-phone-error"><label class="field__label" for="fb-phone">Телефон<span class="field__req">*</span></label>
-              <p class="field__error" id="fb-phone-error" hidden=""></p>
-            </div>
-            <div class="field field--light feedback__wide"><input class="field__control" id="fb-email" name="email" type="email" autocomplete="email" required="" placeholder=" " aria-describedby="fb-email-error" maxlength="254"><label class="field__label" for="fb-email">Email<span class="field__req">*</span></label>
-              <p class="field__error" id="fb-email-error" hidden=""></p>
-            </div>
-            <div class="field field--light feedback__wide field--textarea"><textarea class="field__control" id="fb-message" name="message" rows="4" placeholder=" " aria-describedby="fb-message-error" maxlength="2000"></textarea><label class="field__label" for="fb-message">Вопрос или предложение</label>
-              <p class="field__error" id="fb-message-error" hidden=""></p>
-            </div>
-            <button class="btn btn--primary btn--lg feedback__submit" type="submit" data-loading-text="Отправляем…">Отправить сообщение</button>
-            <div class="form-consents feedback__consent" role="group" aria-label="Обязательные соглашения"><div class="checkbox"><input class="checkbox__input" id="fb-consent-privacy" name="privacy_consent" type="checkbox" value="Y" required="" aria-describedby="fb-consent-privacy-error"><label class="checkbox__label" for="fb-consent-privacy"><span class="checkbox__box"><img class="checkbox__check" src="img/consent-checked.svg" alt="" aria-hidden="true"></span><span class="checkbox__text">Я принимаю <a class="checkbox__link ul" href="https://alliancefit.online/local/templates/cem/assets/documents/privacy-policy.pdf" target="_blank" rel="noopener">Политику конфиденциальности</a></span></label><p class="field__error" id="fb-consent-privacy-error" hidden=""></p></div><div class="checkbox"><input class="checkbox__input" id="fb-consent" name="consent" type="checkbox" value="Y" required="" aria-describedby="fb-consent-error"><label class="checkbox__label" for="fb-consent"><span class="checkbox__box"><img class="checkbox__check" src="img/consent-checked.svg" alt="" aria-hidden="true"></span><span class="checkbox__text">Я принимаю <a class="checkbox__link ul" href="https://alliancefit.online/local/templates/cem/assets/documents/personal-data-processing.pdf" target="_blank" rel="noopener">Правила обработки персональных данных</a></span></label><p class="field__error" id="fb-consent-error" hidden=""></p></div></div>
-            <p class="form__error" data-form-error="" role="alert" hidden=""></p>
-          </form>
-        </section>
 </main><footer data-block="footer" class="footer">
         <h2 class="title-xl footer__title">Центр экспертной медицины</h2>
         <nav class="footer__nav" aria-label="Информация для пациентов">

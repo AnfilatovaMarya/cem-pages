@@ -1150,3 +1150,228 @@
     justify-content: space-between;
   }
 }
+
+/* =====================================================================
+   Правки 09.12 (3): «Вопрос / Ответ» и обратная связь — в полосе с новостями справа.
+   Форма как запись на странице клиники: слева градиентная карточка, справа — подсказка над каждым крупным полем
+   ===================================================================== */
+.ct-write2 {
+  display: grid;
+  gap: 16px;
+  margin-top: 60px;
+  padding: 0 var(--gutter) 60px;
+}
+
+.ct-write2__card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 28px 22px;
+  border-radius: var(--about-r);
+  background: linear-gradient(90deg, #c8b9e6 0%, #e0b9c4 55%, #ecb8a3 100%);
+  color: var(--c-white);
+}
+
+.ct-write2__title {
+  font-weight: 600;
+  font-size: clamp(2rem, 1.5rem + 1.6vw, 3rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+
+.ct-write2__stat {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.ct-write2__stat b {
+  flex: none;
+  font-weight: 800;
+  font-size: 2.75rem;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.ct-write2__stat span {
+  max-width: 220px;
+  font-size: 0.875rem;
+  line-height: 20px;
+  opacity: 0.95;
+}
+
+.ct-write2__form {
+  gap: 0;
+  padding: 28px 22px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--about-r);
+  background: var(--c-white);
+}
+
+.ct-write2__fields {
+  display: grid;
+  gap: 20px;
+}
+
+.ct-say {
+  margin-bottom: 10px;
+  color: var(--c-text);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  line-height: 20px;
+}
+
+.ct-field {
+  --f-h: 70px;
+  --f-lt: 10px;
+  --f-pt: 30px;
+  --f-px: 18px;
+  --f-lh: 30px;
+  --f-label-rest: 10px;
+  position: relative;
+}
+
+.ct-field .field__control {
+  padding-right: 36px;
+  border: 0;
+  border-bottom: 2px solid var(--c-border-light);
+  border-radius: var(--about-r) var(--about-r) 0 0;
+  background: var(--c-bg-band);
+  font-weight: 500;
+  font-size: 1.5rem;
+  line-height: 30px;
+  letter-spacing: -0.02em;
+  transition: background-color var(--t-fast), border-color var(--t-fast);
+}
+
+@media (hover: hover) {
+  .ct-field .field__control:hover {
+    background: var(--c-bg-soft);
+  }
+}
+
+.ct-field .field__control:focus {
+  border-bottom-color: var(--c-brand);
+  background: #eef1fb;
+  box-shadow: none;
+  outline: none;
+}
+
+.ct-field .field__label {
+  left: 19px;
+  right: 19px;
+  overflow: visible;
+  color: var(--c-text-muted);
+  font-weight: 500;
+  font-size: 1.5rem;
+  line-height: 30px;
+  letter-spacing: -0.02em;
+}
+
+.ct-field .field__control:focus + .field__label,
+.ct-field .field__control:not(:placeholder-shown) + .field__label {
+  color: var(--c-text-brand);
+  transform: scale(0.55);
+}
+
+.ct-field__req {
+  position: absolute;
+  top: 2px;
+  right: -14px;
+  color: var(--c-text-2);
+  font-size: 1rem;
+}
+
+.ct-field .field__control:focus + .field__label .ct-field__req,
+.ct-field .field__control:not(:placeholder-shown) + .field__label .ct-field__req {
+  display: none;
+}
+
+.ct-field--area {
+  --f-h: 110px;
+}
+
+.ct-field--area .field__control {
+  min-height: 110px;
+  padding-top: 32px;
+  font-size: 1.125rem;
+  line-height: 26px;
+  resize: vertical;
+}
+
+.ct-field .field__error {
+  margin-top: 4px;
+}
+
+.ct-write2__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: 28px;
+}
+
+.ct-write2__submit {
+  min-height: 58px;
+  padding: 0 32px;
+  border-radius: var(--about-r);
+  font-size: 1.0625rem;
+}
+
+.ct-write2__consent {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.ct-news .media-card__title {
+  -webkit-line-clamp: 2;
+}
+
+@media (min-width: 700px) {
+  .ct-write2__fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ct-pair--wide {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1100px) {
+  .ct-band {
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .ct-band .ct-faq {
+    margin-top: 80px;
+  }
+
+  .ct-band__aside .news {
+    margin-top: 80px;
+    padding-inline: 0;
+  }
+
+  .ct-write2 {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    margin-top: 80px;
+    padding: 0 var(--about-pad) 80px;
+  }
+
+  .ct-write2__card {
+    padding: 36px;
+  }
+
+  .ct-write2__title {
+    font-size: 3rem;
+  }
+
+  .ct-write2__stat b {
+    font-size: 3.5rem;
+  }
+
+  .ct-write2__form {
+    padding: 32px 36px 36px;
+  }
+}
