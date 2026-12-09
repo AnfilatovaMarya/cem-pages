@@ -2218,3 +2218,77 @@
   width: 100%;
   height: 100%;
 }
+
+/* =====================================================================
+   Правки 09.12 (11): FAQ | новости и отзывы | «Уже были в клинике?» — отдельными полосами;
+   три подкаста, слайдер «Пространства» тянется, чтобы низ баннера врачей совпал с низом подкастов
+   ===================================================================== */
+.cl-news__date {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--c-text-muted);
+  font-weight: 500;
+  font-size: 0.75rem;
+  line-height: 16px;
+}
+
+@media (min-width: 1100px) {
+  .cl-band.cl-band--faq {
+    border-bottom: 0;
+  }
+
+  .cl-band--faq .band__main {
+    padding-bottom: 0;
+  }
+
+  .cl-band--faq .news {
+    margin-top: 52px;
+    padding-inline: 0;
+  }
+
+  .cl-band--reviews .cl-feedback {
+    margin-top: 61px;
+  }
+
+  /* полоса «Пространство»: левая колонка во всю высоту правой, слайдер растягивается */
+  .cl-band--space .band__main {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cl-band--space .cl-space {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+  }
+
+  .cl-band--space .cl-space__frame {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+  }
+
+  .cl-band--space .cl-space__track {
+    flex: 1 0 auto;
+  }
+
+  .cl-band--space .cl-space__slide {
+    position: relative;
+    min-height: 377px;
+  }
+
+  .cl-band--space .cl-space__slide img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .cl-band--space .band__aside {
+    padding-bottom: 40px;
+  }
+
+  .cl-band--space .podcasts {
+    margin-bottom: 0;
+  }
+}
