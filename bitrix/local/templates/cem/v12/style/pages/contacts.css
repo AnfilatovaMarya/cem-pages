@@ -1122,7 +1122,7 @@
    всё выровнено по низу плитки e-mail */
 @media (min-width: 1100px) {
   .ct-hub {
-    flex: 0 0 auto;
+    flex: 1 0 auto;
     grid-template-rows: 1fr auto;
   }
 
@@ -1137,5 +1137,16 @@
 
   .ct-tile--mail {
     justify-content: flex-start;
+  }
+}
+
+/* Правки 09.12 (2): справа три подкаста без акций; плитки тянутся до низа последнего подкаста */
+@media (min-width: 1100px) {
+  .ct-intro {
+    padding-bottom: 30px;
+  }
+
+  .ct-hot {
+    justify-content: space-between;
   }
 }
