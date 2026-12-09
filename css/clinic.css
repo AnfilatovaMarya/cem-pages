@@ -1712,3 +1712,122 @@
     padding-block: 56px;
   }
 }
+
+/* =====================================================================
+   Правки 09.12 (4): без заголовка «Забота о семье»; фото первого экрана на всю высоту (без телефона и записи);
+   форма — мелкая фраза-подсказка над каждым полем, сами поля крупные и заметные, во всю ширину колонки
+   ===================================================================== */
+.cl-care {
+  padding-top: 40px;
+}
+
+.cl-care__list {
+  margin-top: 0;
+}
+
+.cl-book__fields {
+  display: grid;
+  gap: 24px;
+}
+
+.cl-book__say {
+  margin-bottom: 10px;
+  color: var(--c-text-2);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  line-height: 20px;
+}
+
+.cl-book .cl-field {
+  --f-h: 72px;
+  --f-lt: 10px;
+  --f-pt: 30px;
+  --f-px: 20px;
+  --f-lh: 32px;
+  --f-label-rest: 10px;
+  display: block;
+  width: 100%;
+  margin: 0;
+}
+
+.cl-book .cl-field .field__control {
+  padding-right: 36px;
+  border-bottom: 2px solid var(--c-border-light);
+  border-radius: var(--cl-r) var(--cl-r) 0 0;
+  background: var(--c-bg-band);
+  font-size: 1.5rem;
+  line-height: 32px;
+  transition: background-color var(--t-fast), border-color var(--t-fast);
+}
+
+@media (hover: hover) {
+  .cl-book .cl-field .field__control:hover {
+    background: var(--c-bg-soft);
+  }
+}
+
+.cl-book .cl-field .field__control:focus {
+  border-bottom-color: var(--c-brand);
+  background: #eef1fb;
+}
+
+.cl-book .cl-field .field__label {
+  left: 21px;
+  right: 21px;
+  color: var(--c-text-muted);
+  font-size: 1.5rem;
+  line-height: 32px;
+}
+
+.cl-book .cl-field .field__control:focus + .field__label,
+.cl-book .cl-field .field__control:not(:placeholder-shown) + .field__label {
+  color: var(--c-text-brand);
+  transform: scale(0.55);
+}
+
+.cl-book .cl-field__req {
+  top: 4px;
+  right: -14px;
+}
+
+.cl-book .cl-field .field__error {
+  margin-top: 4px;
+}
+
+.cl-book__row {
+  margin-top: 32px;
+}
+
+@media (min-width: 700px) {
+  .cl-book__fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .cl-book .cl-field--name,
+  .cl-book .cl-field--phone {
+    width: 100%;
+  }
+}
+
+@media (min-width: 1100px) {
+  .cl-care {
+    padding: 48px 19px 90px 41px;
+  }
+
+  .cl-book__grid {
+    align-items: center;
+  }
+
+  .cl-book .cl-field {
+    --f-h: 80px;
+    --f-lt: 12px;
+    --f-pt: 34px;
+    --f-label-rest: 12px;
+  }
+
+  .cl-book .cl-field .field__control,
+  .cl-book .cl-field .field__label {
+    font-size: 1.75rem;
+  }
+}
