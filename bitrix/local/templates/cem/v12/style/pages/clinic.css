@@ -1686,3 +1686,29 @@
     display: none;
   }
 }
+
+/* Правки 09.12 (3): «Забота о семье» — по левому краю; запись отделена тонкими линиями */
+.cl-care,
+.page-clinic .cl-care__title {
+  text-align: left;
+}
+
+.cl-care__item {
+  justify-items: start;
+}
+
+.cl-care__text {
+  margin-inline: 0;
+}
+
+.cl-book {
+  padding-block: 40px;
+  border-top: 1px solid #e3e5ea;
+  border-bottom: 1px solid #e3e5ea;
+}
+
+@media (min-width: 1100px) {
+  .cl-book {
+    padding-block: 56px;
+  }
+}
