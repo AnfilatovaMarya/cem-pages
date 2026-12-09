@@ -1949,3 +1949,95 @@
     min-height: 0;
   }
 }
+
+/* =====================================================================
+   Правки 09.12 (6): справа на первом экране — акции (2), фото по их высоте; подкасты — во второй полосе;
+   четыре пункта — карточки в рамке, как «Экспертиза по направлениям»
+   ===================================================================== */
+.cl-care__list {
+  gap: 10px;
+}
+
+.cl-care__item,
+.cl-care__item:first-child {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 50px;
+  grid-template-areas: "name icon" "text text";
+  column-gap: 12px;
+  align-content: start;
+  justify-items: stretch;
+  padding: 8px 14px 18px 15px;
+  border: 1px solid var(--c-line);
+  border-radius: 3px;
+  background: var(--c-white);
+  text-align: left;
+}
+
+.cl-care__icon {
+  grid-area: icon;
+  width: 50px;
+  height: 50px;
+}
+
+.cl-care__icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.cl-care__name {
+  grid-area: name;
+  align-self: center;
+  margin-top: 0;
+  padding-top: 5px;
+  font-size: 1.25rem;
+  line-height: 27px;
+}
+
+.cl-care__text {
+  grid-area: text;
+  max-width: none;
+  margin-top: 13px;
+}
+
+@media (min-width: 700px) {
+  .cl-care__list {
+    gap: 20px;
+  }
+
+  .cl-care__item,
+  .cl-care__item:first-child,
+  .cl-care__item:nth-child(3) {
+    padding: 8px 14px 18px 15px;
+    border: 1px solid var(--c-line);
+  }
+}
+
+@media (min-width: 1100px) {
+  .cl-top .shared-sidebar > :first-child {
+    margin-top: 39px;
+  }
+
+  .cl-band__aside .podcasts {
+    margin-top: 55px;
+    padding-inline: 0;
+  }
+
+  .cl-feedback {
+    margin-top: 45px;
+  }
+}
+
+@media (min-width: 1100px) {
+  /* фото кончается ровно по низу второй акции */
+  .cl-top .band__aside {
+    padding-bottom: 0;
+  }
+
+  .cl-top .shared-sidebar > :last-child {
+    margin-bottom: 0;
+  }
+
+  .cl-top .cl-promos--top .dots {
+    display: none;
+  }
+}
