@@ -2157,3 +2157,64 @@
 .cl-infra__lead {
   max-width: none;
 }
+
+/* =====================================================================
+   Правки 09.12 (10): «Пространство клиники» и баннер врачей — в полосе с правой колонкой (подкасты)
+   ===================================================================== */
+.cl-band--space .band__main {
+  padding-inline: var(--gutter);
+}
+
+@media (min-width: 1100px) {
+  .cl-band.cl-band--space {
+    margin-top: 60px;
+    border-bottom: 0;
+  }
+
+  .cl-band--space .band__main {
+    padding: 0 22px 40px 41px;
+  }
+
+  .cl-band--space .cl-space {
+    margin-top: 38px;
+  }
+
+  .cl-band--space .cl-space__nav--next {
+    right: 16px;
+  }
+
+  .cl-band--space .cl-doctors {
+    margin-top: 40px;
+  }
+
+  /* в узкой колонке — три фото врачей */
+  .cl-band--space .cl-doctors__list li:nth-child(n + 4) {
+    display: none;
+  }
+
+  .cl-band--space .cl-doctors__list img {
+    width: clamp(96px, 8.6vw, 124px);
+    height: clamp(96px, 8.6vw, 124px);
+  }
+
+  .cl-band--space .podcasts {
+    margin-top: 38px;
+  }
+
+  .cl-band--space + .cl-wide .cl-cases {
+    margin-top: 40px;
+  }
+}
+
+/* лента «Пространства клиники» — без отступов-полей шаблонной .track, в пределах колонки */
+.page-clinic .cl-space__track {
+  margin: 0;
+  padding: 0;
+  scroll-padding: 0;
+}
+
+/* шеврон стрелок слайдера — в размер кнопки, как у .nav-btn */
+.page-clinic .cl-space__nav svg {
+  width: 100%;
+  height: 100%;
+}
