@@ -1117,3 +1117,25 @@
     padding-top: 36px;
   }
 }
+
+/* Правки 09.12: без мессенджеров; горячая линия компактнее — метрики сразу под кнопками,
+   всё выровнено по низу плитки e-mail */
+@media (min-width: 1100px) {
+  .ct-hub {
+    flex: 0 0 auto;
+    grid-template-rows: 1fr auto;
+  }
+
+  .ct-hot {
+    gap: 32px;
+  }
+
+  .ct-hot .ct-hot__stats {
+    margin-top: 0;
+    padding-top: 0;
+  }
+
+  .ct-tile--mail {
+    justify-content: flex-start;
+  }
+}
