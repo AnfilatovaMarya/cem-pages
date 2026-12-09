@@ -1569,3 +1569,120 @@
     display: block;
   }
 }
+
+/* =====================================================================
+   Правки 09.12 (2): «Забота о семье» по центру, караоке медленнее, иконки на градиенте;
+   запись без линейки и фото, длинные поля; контакты без рубрики, линии и стрелок
+   ===================================================================== */
+.cl-care {
+  text-align: center;
+}
+
+.page-clinic .cl-care__title {
+  color: var(--c-text-pale);
+  font-weight: 800;
+  font-size: clamp(2rem, 1.2rem + 2.6vw, 3.5rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-align: center;
+}
+
+.cl-karaoke__word {
+  color: var(--c-text-pale);
+  transition: color 0.6s ease;
+}
+
+.cl-karaoke__word.is-on {
+  color: var(--c-brand);
+}
+
+.cl-care__list {
+  margin-top: 40px;
+}
+
+.cl-care__item {
+  justify-items: center;
+}
+
+.cl-care__icon {
+  width: 64px;
+  height: 64px;
+  background: linear-gradient(132deg, #c6b9e3 0%, #eeb9aa 100%);
+  color: var(--c-white);
+}
+
+.cl-care__icon svg {
+  width: 34px;
+  height: 34px;
+}
+
+.cl-care__text {
+  margin-inline: auto;
+}
+
+.cl-book__grid {
+  margin-top: 0;
+}
+
+.cl-contacts__title {
+  margin-top: 0;
+}
+
+.cl-contacts__list {
+  border-top: 0;
+}
+
+.cl-contact {
+  grid-template-columns: 32px minmax(0, 1fr);
+  grid-template-areas: "num label" "num value";
+}
+
+@media (min-width: 700px) {
+  .cl-field--name { width: min(520px, 100%); }
+  .cl-field--phone { width: min(460px, 100%); }
+}
+
+@media (min-width: 1100px) {
+  .cl-care {
+    padding: 60px 19px 98px 41px;
+  }
+
+  .page-clinic .cl-care__title {
+    font-size: 3.5rem;
+    line-height: 62px;
+  }
+
+  .cl-care__list {
+    margin-top: 56px;
+  }
+
+  .cl-book__grid {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: 64px;
+  }
+
+  .cl-contacts__intro {
+    display: grid;
+    align-content: start;
+    width: fit-content;
+  }
+
+  /* подводка и часы не шире заголовка */
+  .cl-contacts__lead,
+  .cl-contacts__hours {
+    width: 0;
+    min-width: 100%;
+    max-width: none;
+  }
+
+  .cl-contact {
+    grid-template-columns: 56px 190px minmax(0, 1fr);
+    grid-template-areas: "num label value";
+  }
+}
+
+@media (max-width: 699.98px) {
+  .cl-book__sentence .cl-book__punct {
+    display: none;
+  }
+}

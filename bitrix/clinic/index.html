@@ -188,9 +188,9 @@
             </div>
           </section>
 
-          <!-- Заголовок закрашивается по словам при прокрутке (infra-title.js, класс .infra-intro__title) -->
+          <!-- Заголовок закрашивается по словам при прокрутке, как караоке (clinic.js, data-cl-karaoke) -->
           <section data-block="clinic-care" class="cl-care" aria-labelledby="cl-care-title">
-            <h2 class="infra-intro__title cl-care__title" id="cl-care-title"><span class="infra-intro__accent">Забота о&nbsp;семье</span> в&nbsp;одной клинике</h2>
+            <h2 class="cl-care__title" id="cl-care-title" data-cl-karaoke>Забота о&nbsp;семье<br>в&nbsp;одной клинике</h2>
             <ul class="cl-care__list">
               <li class="cl-care__item">
                 <span class="cl-care__icon" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><circle cx="13" cy="15" r="5"/><path d="M5 40v-9a8 8 0 0 1 16 0v9"/><circle cx="35" cy="13" r="6"/><path d="M26 40V29a9 9 0 0 1 18 0v11"/><circle cx="24" cy="27" r="3.5"/><path d="M18.5 40v-3.5a5.5 5.5 0 0 1 11 0V40"/></svg></span>
@@ -336,9 +336,8 @@
             <div class="dots" data-carousel-dots aria-hidden="true"></div>
           </section>
 
-<!-- ================= Запись в клинику: журнальная вёрстка, форма-предложение ================= -->
+<!-- ================= Запись в клинику: крупный заголовок и форма-предложение ================= -->
           <section data-block="clinic-booking" class="cl-book" id="clinic-booking" aria-labelledby="cl-book-title">
-            <div class="cl-book__rule"><span>Запись на&nbsp;приём</span><span>«Три поколения» · ЦЭМ, 4&nbsp;этаж</span></div>
             <div class="cl-book__grid">
               <div class="cl-book__intro">
                 <h2 class="cl-book__title" id="cl-book-title">Приходите <em>всей семьёй</em></h2>
@@ -351,19 +350,15 @@
                 <p class="cl-book__sentence">
                   <span class="cl-book__word">Здравствуйте!</span><br>
                   <span class="cl-book__word">Меня зовут</span> <span class="field cl-field cl-field--name"><input class="field__control" id="cb-name" name="name" type="text" autocomplete="name" required placeholder=" " aria-describedby="cb-name-error" maxlength="100"><label class="field__label" for="cb-name">Имя<span class="cl-field__req" aria-hidden="true">*</span></label><span class="field__error" id="cb-name-error" hidden></span></span><span class="cl-book__word cl-book__punct">,</span><br>
-                  <span class="cl-book__word">перезвоните мне по&nbsp;номеру</span><br>
+                  <span class="cl-book__word">перезвоните мне по&nbsp;номеру</span>
                   <span class="field cl-field cl-field--phone"><input class="field__control" id="cb-phone" name="phone" type="tel" autocomplete="tel" required inputmode="tel" data-phone-mask placeholder=" " aria-describedby="cb-phone-error"><label class="field__label" for="cb-phone">Телефон<span class="cl-field__req" aria-hidden="true">*</span></label><span class="field__error" id="cb-phone-error" hidden></span></span><span class="cl-book__word cl-book__punct">.</span>
                 </p>
                 <div class="cl-book__row">
-                  <button class="btn btn--primary cl-btn cl-book__submit" type="submit" data-loading-text="Отправляем…">Записаться<svg class="cl-btn__arrow" aria-hidden="true" focusable="false"><use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-arrow-right"></use></svg></button>
+                  <button class="btn btn--primary cl-btn cl-book__submit" type="submit" data-loading-text="Отправляем…">Записаться</button>
                   <div class="form-consents cl-book__consent" role="group" aria-label="Обязательное соглашение"><div class="checkbox"><input class="checkbox__input" id="cb-consent" name="privacy_consent" type="checkbox" value="Y" required aria-describedby="cb-consent-error"><label class="checkbox__label" for="cb-consent"><span class="checkbox__box"><img class="checkbox__check" src="/local/templates/cem/assets/internal/consent-checked.svg?v=20261120" alt="" aria-hidden="true"></span><span class="checkbox__text">Я принимаю <a class="checkbox__link ul" href="/local/templates/cem/assets/documents/privacy-policy.pdf" target="_blank" rel="noopener">Политику конфиденциальности</a></span></label><p class="field__error" id="cb-consent-error" hidden></p></div></div>
                 </div>
                 <p class="form__error" data-form-error role="alert" hidden></p>
               </form>
-              <figure class="cl-book__figure">
-                <img src="/local/templates/cem/v12/assets/images/clinic/space-reception.jpg" alt="Ресепшен клиники «Три поколения»" width="1600" height="949" loading="lazy" decoding="async">
-                <figcaption>Ресепшен клиники. Вас встретят и&nbsp;проводят к&nbsp;врачу</figcaption>
-              </figure>
             </div>
           </section>
         </div>
@@ -457,8 +452,7 @@
 <!-- ================= Контакты клиники: журнальная вёрстка — крупный набор, линейки, номера ================= -->
         <section data-block="clinic-contacts" class="cl-contacts" id="contacts" aria-labelledby="cl-contacts-title">
           <div class="cl-contacts__intro">
-            <p class="cl-contacts__kicker">Контакты</p>
-            <h2 class="cl-contacts__title" id="cl-contacts-title">Клиника<br>«Три&nbsp;поколения»</h2>
+            <h2 class="cl-contacts__title" id="cl-contacts-title">Контакты клиники<br>«Три&nbsp;поколения»</h2>
             <p class="cl-contacts__lead">Санкт-Петербург, Светлановский проспект,&nbsp;83. Центр экспертной медицины, 4&nbsp;этаж&nbsp;— от&nbsp;лифта направо.</p>
             <dl class="cl-contacts__hours">
               <div><dt>Пн–Пт</dt><dd>8:00–21:00</dd></div>
@@ -467,10 +461,10 @@
           </div>
           <!-- Телефоны и почта — из макета, заменить на контакты клиники -->
           <ol class="cl-contacts__list">
-            <li><a class="cl-contact" href="tel:88008765643"><span class="cl-contact__num">01</span><span class="cl-contact__label">Горячая линия</span><span class="cl-contact__value">8&nbsp;800&nbsp;876&nbsp;56&nbsp;43</span><svg class="cl-contact__arrow" aria-hidden="true" focusable="false"><use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-arrow-right"></use></svg></a></li>
-            <li><a class="cl-contact" href="tel:+79548765643"><span class="cl-contact__num">02</span><span class="cl-contact__label">Администрация</span><span class="cl-contact__value">+7&nbsp;954&nbsp;876&nbsp;56&nbsp;43</span><svg class="cl-contact__arrow" aria-hidden="true" focusable="false"><use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-arrow-right"></use></svg></a></li>
-            <li><a class="cl-contact" href="mailto:hello@cem.ru"><span class="cl-contact__num">03</span><span class="cl-contact__label">E-mail</span><span class="cl-contact__value">hello@cem.ru</span><svg class="cl-contact__arrow" aria-hidden="true" focusable="false"><use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-arrow-right"></use></svg></a></li>
-            <li><a class="cl-contact" href="/search/" target="_blank" rel="noopener"><span class="cl-contact__num">04</span><span class="cl-contact__label">Мессенджер</span><span class="cl-contact__value">MAX</span><svg class="cl-contact__arrow" aria-hidden="true" focusable="false"><use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-arrow-right"></use></svg></a></li>
+            <li><a class="cl-contact" href="tel:88008765643"><span class="cl-contact__num">01</span><span class="cl-contact__label">Горячая линия</span><span class="cl-contact__value">8&nbsp;800&nbsp;876&nbsp;56&nbsp;43</span></a></li>
+            <li><a class="cl-contact" href="tel:+79548765643"><span class="cl-contact__num">02</span><span class="cl-contact__label">Администрация</span><span class="cl-contact__value">+7&nbsp;954&nbsp;876&nbsp;56&nbsp;43</span></a></li>
+            <li><a class="cl-contact" href="mailto:hello@cem.ru"><span class="cl-contact__num">03</span><span class="cl-contact__label">E-mail</span><span class="cl-contact__value">hello@cem.ru</span></a></li>
+            <li><a class="cl-contact" href="/search/" target="_blank" rel="noopener"><span class="cl-contact__num">04</span><span class="cl-contact__label">Мессенджер</span><span class="cl-contact__value">MAX</span></a></li>
           </ol>
         </section>
 </main><footer data-block="footer" class="footer">
