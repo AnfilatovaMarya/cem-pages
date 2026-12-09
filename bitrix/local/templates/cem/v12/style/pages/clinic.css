@@ -2041,3 +2041,95 @@
     display: none;
   }
 }
+
+/* =====================================================================
+   Правки 09.12 (7): H1 как на других страницах (52), заголовок и подводка выше;
+   «ЦЭМ / 4 этаж» + ссылка на схему — внизу блока, по низу фото; кнопки — шрифт шаблона (600, −2 %)
+   ===================================================================== */
+.cl-btn {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.cl-floor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-top: 28px;
+}
+
+.cl-floor__icon {
+  margin-right: -3px;
+}
+
+.cl-floor__link {
+  color: var(--c-text-brand);
+  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 25px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color var(--t-fast);
+}
+
+@media (hover: hover) {
+  .cl-floor__link:hover {
+    color: var(--c-brand-dark);
+  }
+}
+
+.cl-hero__title {
+  margin-top: 4px;
+}
+
+.cl-hero__lead {
+  margin-top: 14px;
+}
+
+.cl-doctors__btn,
+.cl-book__submit {
+  font-size: 1.0625rem;
+}
+
+@media (min-width: 1100px) {
+  .cl-hero__info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px 20px 24px 39px;
+  }
+
+  .cl-hero .page-breadcrumbs {
+    margin-bottom: 22px;
+  }
+
+  .cl-hero__title {
+    margin-top: 0;
+    font-size: 3.25rem;
+    line-height: 60px;
+  }
+
+  .cl-hero__lead {
+    margin-top: 16px;
+  }
+
+  .cl-hero__btn,
+  .cl-dirs__all {
+    min-height: 65px;
+    margin-top: 32px;
+    padding: 0 37px;
+    font-size: 1.25rem;
+    line-height: 24px;
+  }
+
+  .cl-dirs__all {
+    margin-top: 38px;
+  }
+
+  .cl-floor {
+    margin-top: auto;
+    padding-top: 28px;
+  }
+}
