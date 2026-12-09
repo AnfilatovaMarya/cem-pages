@@ -1,0 +1,1119 @@
+/* Страница «Контакты» (/contacts/).
+   Каркас и общие классы — из about.css и partners.css (about-top, about-intro, about-wide, about-block, about-h2,
+   pt-intro__lead, pt-list__head): подключать после них. Здесь — только блоки этой страницы (префикс ct-).
+   «Вопрос / Ответ» — компонент главной (home/faq.css, faq.js), форма — компонент шаблона (.form.feedback).
+   Цвета и градиенты — токены base/variables.css, шрифт — Manrope, скругление — 5 px (метки и теги — круглые). */
+
+/* ---------- Первый экран ---------- */
+.ct-hub {
+  display: grid;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.ct-hot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 24px 22px 26px;
+  border-radius: var(--about-r);
+  background: linear-gradient(135deg, #607ed8 0%, #8a9ee8 45%, #b9a9ee 78%, #e3b6c8 100%);
+  color: var(--c-white);
+}
+
+.ct-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  line-height: 18px;
+}
+
+.ct-status__dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #7ee2a8;
+  box-shadow: 0 0 0 3px rgba(126, 226, 168, 0.3);
+}
+
+.ct-status.is-closed .ct-status__dot,
+.ct-hours__now.is-closed .ct-status__dot {
+  background: #feb995;
+  box-shadow: 0 0 0 3px rgba(254, 185, 149, 0.3);
+}
+
+.ct-hot__body {
+  margin-top: auto;
+}
+
+.ct-hot__label {
+  font-weight: 600;
+  font-size: 0.8125rem;
+  line-height: 18px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.ct-hot__phone {
+  display: inline-block;
+  margin-top: 10px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 2.25rem;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.ct-hot__text {
+  max-width: 420px;
+  margin-top: 12px;
+  font-size: 0.875rem;
+  line-height: 20px;
+  opacity: 0.92;
+}
+
+.ct-hot__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.ct-btn {
+  min-height: 50px;
+  padding: 0 24px;
+  border-radius: var(--about-r);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  transition: background-color var(--t-fast), box-shadow var(--t-fast), color var(--t-fast);
+}
+
+.ct-btn--white {
+  background: var(--c-white);
+  color: var(--c-brand-dark);
+}
+
+.ct-btn--ghost {
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: transparent;
+  color: var(--c-white);
+}
+
+@media (hover: hover) {
+  .ct-btn--white:hover { box-shadow: 0 10px 24px rgba(60, 84, 158, 0.18); }
+  .ct-btn--ghost:hover { background: rgba(255, 255, 255, 0.16); }
+}
+
+.ct-hot__extra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 36px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.ct-hot__extra dt {
+  font-size: 0.8125rem;
+  line-height: 18px;
+  opacity: 0.8;
+}
+
+.ct-hot__extra dd {
+  margin-top: 4px;
+  font-weight: 600;
+  font-size: 1.0625rem;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+}
+
+.ct-hot a:focus-visible,
+.ct-btn:focus-visible {
+  outline: 2px solid var(--c-white);
+  outline-offset: 3px;
+}
+
+.ct-tile {
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  border: 1px solid var(--c-divider);
+  border-radius: var(--about-r);
+  background: var(--c-white);
+}
+
+.ct-tile--book {
+  border-color: transparent;
+  background: var(--g-warm-card);
+}
+
+.ct-tile__kicker {
+  color: var(--c-text-brand);
+  font-weight: 600;
+  font-size: 0.75rem;
+  line-height: 16px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ct-tile__title {
+  margin-top: 8px;
+  font-weight: 600;
+  font-size: 1.375rem;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.ct-tile__text {
+  margin-top: 6px;
+  color: var(--c-text-2);
+  font-size: 0.875rem;
+  line-height: 20px;
+}
+
+.ct-tile__btn {
+  align-self: flex-start;
+  min-height: 48px;
+  margin-top: 18px;
+  padding: 0 28px;
+  border-radius: var(--about-r);
+}
+
+.ct-chats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.ct-chat {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--c-border-light);
+  border-radius: var(--about-r);
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: border-color var(--t-fast), color var(--t-fast);
+}
+
+@media (hover: hover) {
+  .ct-chat:hover {
+    border-color: var(--c-brand);
+    color: var(--c-text-brand);
+  }
+}
+
+.ct-chat__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.ct-chat__dot--tg { background: #3aa8e6; }
+.ct-chat__dot--wa { background: #3ccf6e; }
+
+.ct-chat__img {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+}
+
+.ct-copy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.ct-copy__value {
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 1.375rem;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  transition: color var(--t-fast);
+}
+
+@media (hover: hover) {
+  .ct-copy__value:hover { color: var(--c-text-brand); }
+}
+
+.ct-copy__btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: none;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--c-border-light);
+  border-radius: var(--about-r);
+  background: var(--c-white);
+  color: var(--c-brand);
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: border-color var(--t-fast), background-color var(--t-fast);
+}
+
+.ct-copy__btn svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (hover: hover) {
+  .ct-copy__btn:hover { border-color: var(--c-brand); }
+}
+
+.ct-copy__done {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--c-text);
+  color: var(--c-white);
+  font-size: 0.75rem;
+  line-height: 16px;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition: opacity var(--t-fast), transform var(--t-fast);
+}
+
+.ct-copy__btn.is-copied .ct-copy__done {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Как нас найти ---------- */
+.ct-find__grid {
+  display: grid;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.ct-place {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 22px;
+  border-radius: var(--about-r);
+  background: var(--c-bg-soft);
+}
+
+.ct-place__kicker {
+  color: var(--c-text-brand);
+  font-weight: 600;
+  font-size: 0.75rem;
+  line-height: 16px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ct-place__addr {
+  margin-top: 10px;
+  font-weight: 600;
+  font-size: 1.625rem;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.ct-metro {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.ct-metro li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--c-text-2);
+  font-size: 0.9375rem;
+  line-height: 22px;
+}
+
+.ct-metro b {
+  color: var(--c-text);
+  font-weight: 600;
+}
+
+.ct-metro__line {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #d6083b;
+  color: var(--c-white);
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+
+.ct-place__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.ct-place__btn {
+  min-height: 48px;
+  padding: 0 26px;
+  border-radius: var(--about-r);
+}
+
+.ct-copy__btn--text {
+  height: 48px;
+  padding: 0 18px;
+}
+
+.ct-map {
+  overflow: hidden;
+  min-height: 320px;
+  border-radius: var(--about-r);
+  background: var(--c-bg-soft);
+}
+
+.ct-map__frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  border: 0;
+}
+
+.ct-ways {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.ct-way {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: start;
+  padding: 22px;
+  border: 1px solid var(--c-divider);
+  border-radius: var(--about-r);
+}
+
+.ct-way__icon {
+  display: grid;
+  grid-row: span 2;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--g-brand-round);
+  color: var(--c-white);
+}
+
+.ct-way:nth-child(2) .ct-way__icon { background: var(--g-tab-tests); }
+.ct-way:nth-child(3) .ct-way__icon { background: var(--g-stat-area); }
+
+.ct-way__icon svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ct-way__title {
+  font-weight: 600;
+  font-size: 1.125rem;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+}
+
+.ct-way__text {
+  margin-top: 6px;
+  color: var(--c-text-2);
+  font-size: 0.875rem;
+  line-height: 20px;
+}
+
+/* ---------- Режим работы ---------- */
+.ct-hours {
+  display: grid;
+  gap: 24px;
+}
+
+.ct-hours__aside .pt-list__note {
+  margin-top: 14px;
+}
+
+.ct-hours__now {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--c-bg-soft);
+  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 20px;
+}
+
+.ct-hours__now[hidden] {
+  display: none;
+}
+
+.ct-table {
+  overflow: hidden;
+  border: 1px solid var(--c-divider);
+  border-radius: var(--about-r);
+}
+
+.ct-table__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+  align-items: center;
+  font-size: 0.8125rem;
+  line-height: 18px;
+}
+
+.ct-table__row + .ct-table__row {
+  border-top: 1px solid var(--c-divider);
+}
+
+.ct-table__row > * {
+  padding: 14px 10px;
+}
+
+.ct-table__row > :first-child {
+  padding-left: 16px;
+  font-weight: 600;
+}
+
+.ct-table__row--head {
+  background: var(--c-bg-soft);
+  color: var(--c-text-2);
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ct-table__row--head > :first-child {
+  font-weight: 600;
+}
+
+.ct-table .ct-24 {
+  grid-column: 2 / -1;
+  color: var(--c-text-brand);
+  font-weight: 600;
+}
+
+.ct-off {
+  color: var(--c-text-muted);
+}
+
+/* сегодняшний день: колонка подсвечивается (contacts.js ставит .is-today) */
+.ct-table .is-today {
+  background: rgba(96, 126, 216, 0.08);
+  color: var(--c-text-brand);
+  font-weight: 600;
+}
+
+.ct-table__row--head .is-today {
+  background: var(--g-brand);
+  color: var(--c-white);
+}
+
+/* ---------- Отделы ---------- */
+.ct-depts__grid {
+  display: grid;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.ct-dept {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 22px;
+  border: 1px solid var(--c-divider);
+  border-radius: var(--about-r);
+  background: var(--c-white);
+  transition: box-shadow var(--t), border-color var(--t), transform var(--t);
+}
+
+.ct-dept--accent {
+  border-color: transparent;
+  background: var(--g-warm-card);
+}
+
+@media (hover: hover) {
+  .ct-dept:hover {
+    border-color: transparent;
+    box-shadow: var(--shadow-card);
+    transform: translateY(-3px);
+  }
+}
+
+.ct-dept__kicker {
+  color: var(--c-text-brand);
+  font-weight: 600;
+  font-size: 0.75rem;
+  line-height: 16px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ct-dept__title {
+  margin-top: 10px;
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.ct-dept__text {
+  margin-top: 8px;
+  margin-bottom: 22px;
+  color: var(--c-text-2);
+  font-size: 0.875rem;
+  line-height: 20px;
+}
+
+.ct-dept__links {
+  display: grid;
+  gap: 4px;
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid var(--c-divider);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+}
+
+.ct-dept--accent .ct-dept__links {
+  border-color: rgba(96, 126, 216, 0.18);
+}
+
+.ct-dept__links a {
+  justify-self: start;
+  border-radius: 4px;
+  transition: color var(--t-fast);
+}
+
+.ct-dept__links a + a {
+  color: var(--c-text-brand);
+  font-weight: 500;
+  font-size: 0.9375rem;
+}
+
+@media (hover: hover) {
+  .ct-dept__links a:hover { color: var(--c-brand-dark); }
+}
+
+/* ---------- Вопрос / Ответ (компонент главной) ---------- */
+.ct-faq {
+  margin-top: 60px;
+  padding-inline: var(--about-pad);
+}
+
+.ct-faq .faq-item__a p + p {
+  margin-top: 10px;
+}
+
+/* ---------- Обратная связь ---------- */
+.ct-write {
+  display: grid;
+  gap: 10px;
+  margin-top: 60px;
+  padding: 0 var(--about-pad) 60px;
+}
+
+.ct-write__card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 26px 22px 28px;
+  border-radius: var(--about-r);
+  background: linear-gradient(90deg, #c8b9e6 0%, #e0b9c4 55%, #ecb8a3 100%);
+  color: var(--c-white);
+}
+
+.ct-write__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 40px;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.ct-write__facts li {
+  display: grid;
+  gap: 2px;
+}
+
+.ct-write__facts b {
+  font-weight: 600;
+  font-size: 1.75rem;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.ct-write__facts span {
+  font-size: 0.875rem;
+  line-height: 20px;
+  opacity: 0.9;
+}
+
+.ct-write .feedback {
+  margin: 0;
+  padding: 26px 22px 28px;
+  border-radius: var(--about-r);
+  background: var(--c-bg-alt);
+}
+
+.ct-write .feedback .field__control,
+.ct-write .feedback__submit {
+  border-radius: var(--about-r);
+}
+
+/* ---------- Планшет ---------- */
+@media (min-width: 650px) {
+  .ct-hub {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ct-hot {
+    grid-column: 1 / -1;
+  }
+
+  .ct-tile--mail {
+    grid-column: 1 / -1;
+  }
+
+  .ct-ways,
+  .ct-depts__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1050px) {
+  .ct-ways,
+  .ct-depts__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ct-find__grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .ct-hours {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: 40px;
+    align-items: start;
+  }
+
+  .ct-table__row {
+    font-size: 0.9375rem;
+    line-height: 22px;
+  }
+
+  .ct-table__row > * {
+    padding: 18px 16px;
+  }
+
+  .ct-table__row > :first-child {
+    padding-left: 24px;
+  }
+
+  .ct-table__row--head {
+    font-size: 0.75rem;
+  }
+
+  .ct-write {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 1100px) {
+  /* первый экран: плитки тянутся до низа ряда — низ совпадает с низом «Акций» */
+  .ct-intro {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ct-hub {
+    flex: 1 0 auto;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    gap: 16px;
+    margin-top: 36px;
+  }
+
+  .ct-hot {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    padding: 34px 34px 32px;
+  }
+
+  .ct-hot__phone {
+    margin-top: 14px;
+    font-size: 3.5rem;
+  }
+
+  .ct-hot__text {
+    margin-top: 16px;
+    font-size: 1rem;
+    line-height: 24px;
+  }
+
+  .ct-hot__actions {
+    margin-top: 28px;
+  }
+
+  .ct-btn {
+    min-height: 56px;
+    padding: 0 30px;
+    font-size: 1rem;
+  }
+
+  .ct-tile,
+  .ct-tile--mail {
+    grid-column: 2;
+    padding: 26px 28px;
+  }
+
+  .ct-tile--mail {
+    justify-content: flex-end;
+  }
+
+  .ct-tile__title {
+    font-size: 1.625rem;
+  }
+
+  .ct-tile__text {
+    font-size: 0.9375rem;
+    line-height: 22px;
+  }
+
+  .ct-copy__value {
+    font-size: 1.625rem;
+  }
+
+  .ct-find__grid {
+    gap: 16px;
+    margin-top: 44px;
+  }
+
+  .ct-place {
+    padding: 36px 36px 34px;
+  }
+
+  .ct-place__kicker,
+  .ct-dept__kicker,
+  .ct-tile__kicker {
+    font-size: 0.8125rem;
+  }
+
+  .ct-place__addr {
+    margin-top: 14px;
+    font-size: 2.25rem;
+  }
+
+  .ct-metro {
+    gap: 14px;
+    margin-top: 30px;
+  }
+
+  .ct-metro li {
+    font-size: 1rem;
+    line-height: 24px;
+  }
+
+  .ct-place__actions {
+    margin-top: auto;
+    padding-top: 36px;
+  }
+
+  .ct-place__btn {
+    min-height: 56px;
+    padding: 0 30px;
+  }
+
+  .ct-copy__btn--text {
+    height: 56px;
+    padding: 0 22px;
+  }
+
+  .ct-map,
+  .ct-map__frame {
+    min-height: 480px;
+  }
+
+  .ct-ways {
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  .ct-way {
+    grid-template-columns: 56px minmax(0, 1fr);
+    column-gap: 18px;
+    padding: 28px;
+  }
+
+  .ct-way__icon {
+    width: 56px;
+    height: 56px;
+  }
+
+  .ct-way__title {
+    font-size: 1.25rem;
+    line-height: 26px;
+  }
+
+  .ct-way__text {
+    font-size: 0.9375rem;
+    line-height: 22px;
+  }
+
+  .ct-hours {
+    gap: 60px;
+  }
+
+  .ct-hours__aside .pt-list__note {
+    margin-top: 18px;
+    font-size: 1.125rem;
+    line-height: 28px;
+  }
+
+  .ct-depts__grid {
+    gap: 16px;
+    margin-top: 44px;
+  }
+
+  .ct-dept {
+    padding: 30px 30px 28px;
+  }
+
+  .ct-dept__title {
+    font-size: 1.5rem;
+  }
+
+  .ct-dept__text {
+    font-size: 0.9375rem;
+    line-height: 22px;
+  }
+
+  .ct-dept__links {
+    font-size: 1.125rem;
+    line-height: 28px;
+  }
+
+  .ct-faq {
+    margin-top: 100px;
+    padding: 0 var(--about-pad);
+  }
+
+  .ct-write {
+    gap: 16px;
+    margin-top: 100px;
+    padding-bottom: 100px;
+  }
+
+  .ct-write__card {
+    padding: 40px 40px 44px;
+  }
+
+  .ct-write .feedback {
+    grid-column: auto;
+    grid-row: auto;
+    padding: 40px;
+  }
+
+  .ct-write .feedback__consent {
+    margin: 20px 0 0 30px;
+  }
+
+  .ct-write .feedback__submit {
+    width: auto;
+    padding-inline: 36px;
+  }
+
+  .ct-write__facts {
+    margin-top: 36px;
+    padding-top: 28px;
+  }
+
+  .ct-write__facts b {
+    font-size: 2.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ct-dept,
+  .ct-copy__done {
+    transition: none;
+  }
+}
+
+/* ---------- Горячая линия: метрики и аватары администраторов ---------- */
+.ct-hot__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 20px;
+}
+
+.ct-hot__stats li {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.ct-hot__stats b {
+  font-weight: 600;
+  font-size: 2rem;
+  line-height: 40px;
+  letter-spacing: -0.03em;
+}
+
+.ct-hot__stats li > span:last-child {
+  font-size: 0.8125rem;
+  line-height: 18px;
+  opacity: 0.88;
+}
+
+.ct-avatars {
+  display: flex;
+  height: 40px;
+}
+
+.ct-avatars img,
+.ct-avatars__more {
+  width: 40px;
+  height: 40px;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+
+.ct-avatars > * + * {
+  margin-left: -10px;
+}
+
+.ct-avatars__more {
+  display: grid;
+  place-items: center;
+  background: var(--c-white);
+  color: var(--c-brand-dark);
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+
+.ct-chat__img {
+  padding: 3px;
+  background: var(--g-brand-round);
+}
+
+@media (min-width: 1100px) {
+  .ct-hub {
+    grid-template-rows: 1fr 1fr auto;
+  }
+
+  .ct-hot__stats {
+    margin-top: 8px;
+  }
+
+  .ct-hot__stats b {
+    font-size: 2.5rem;
+    line-height: 44px;
+  }
+
+  .ct-avatars {
+    height: 44px;
+  }
+
+  .ct-avatars img,
+  .ct-avatars__more {
+    width: 44px;
+    height: 44px;
+  }
+
+  .ct-hot__stats li > span:last-child {
+    font-size: 0.875rem;
+    line-height: 20px;
+  }
+
+  .ct-tile--chat .ct-chats {
+    flex-wrap: nowrap;
+  }
+
+  .ct-chat {
+    padding: 0 14px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .ct-tile__btn,
+  .ct-tile--chat .ct-chats {
+    margin-top: auto;
+  }
+
+  .ct-tile__text {
+    margin-bottom: 20px;
+  }
+}
+
+/* горячая линия: статус → номер → текст → кнопки, метрики администраторов прижаты к низу */
+.ct-hot__body {
+  margin-top: 0;
+}
+
+.ct-hot__phone {
+  margin-top: 0;
+}
+
+.ct-hot .ct-hot__stats {
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+@media (min-width: 1100px) {
+  .ct-hot__phone {
+    margin-top: 6px;
+    font-size: 3.75rem;
+  }
+
+  .ct-hot .ct-hot__stats {
+    padding-top: 36px;
+  }
+}

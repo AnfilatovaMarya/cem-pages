@@ -1,0 +1,1667 @@
+/* Страница «О центре» (/about/) — v3.
+   Первый экран — утверждённый каркас page-batch: main | aside 339. В правой колонке только «Подкаст центра» и «Акции»
+   (без повторов: data-repeat не задан), низ колонки совпадает с низом видео. Ниже — разделы на всю ширину контента.
+   Цвета, градиенты, тени — токены base/variables.css, шрифт — только основной Manrope (--font). Скругление карточек — 5 px.
+   Подключение: после catalogues.css. */
+
+.page-about {
+  --about-r: 5px; /* скругление карточек, фото, кнопок страницы — 5 px (метки и теги — круглые) */
+  --about-pad: var(--gutter);
+}
+
+/* ======================= Общие элементы ======================= */
+.about-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--c-text-brand);
+  font-weight: 600;
+  font-size: 0.75rem;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.about-label__num {
+  font-weight: 700;
+}
+
+
+.about-label--light {
+  color: var(--c-white);
+}
+
+.about-gradient-text {
+  background: var(--g-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.about-h2 {
+  margin-top: 0;
+  font-weight: 600;
+  font-size: 2rem;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.about-media {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--about-r);
+  background: var(--g-warm-card);
+}
+
+.about-media__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ======================= 1. Первый экран ======================= */
+.about-intro {
+  display: flex;
+  flex-direction: column;
+  padding: 20px var(--gutter) 0;
+}
+
+.about-intro__title {
+  margin-top: 0;
+}
+
+.about-intro__title-accent {
+  display: block;
+}
+
+.about-intro__grid {
+  display: grid;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.about-intro__lead {
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 26px;
+  letter-spacing: -0.02em;
+}
+
+.about-intro__copy {
+  color: var(--c-text-2);
+  font-size: 0.875rem;
+  line-height: 20px;
+}
+
+
+
+
+/* Видео: растягивается до низа ряда, чтобы его низ совпал с низом правой колонки */
+.about-video {
+  position: relative;
+  flex: 1 0 auto;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  min-height: 300px;
+  margin-top: 28px;
+  overflow: hidden;
+  border-radius: var(--about-r);
+  background: var(--c-bg-soft);
+  box-shadow: var(--shadow-card);
+}
+
+.about-video > * {
+  grid-area: 1 / 1;
+}
+
+.about-video__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-video::after {
+  content: "";
+  grid-area: 1 / 1;
+  background: linear-gradient(200deg, rgba(60, 84, 158, 0) 35%, rgba(60, 84, 158, 0.6) 100%);
+  pointer-events: none;
+}
+
+.about-video__badge {
+  position: relative;
+  z-index: 1;
+  align-self: start;
+  justify-self: start;
+  margin: 14px;
+  padding: 8px 16px;
+  border-radius: var(--r-pill);
+  background: var(--g-stat);
+  color: var(--c-white);
+  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 20px;
+  letter-spacing: -0.01em;
+}
+
+.about-video__bar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  align-self: end;
+  justify-self: start;
+  margin: 12px;
+  padding: 10px 18px 10px 10px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.18);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.about-video__bar .play-btn {
+  flex: none;
+  width: 50px;
+  height: 50px;
+}
+
+.about-video__caption {
+  max-width: 230px;
+  color: var(--c-white);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  line-height: 18px;
+}
+
+
+/* ======================= Бегущая строка ======================= */
+.about-marquee {
+  overflow: hidden;
+  margin-top: 40px;
+  padding-block: 10px;
+  border-block: 1px solid var(--c-line);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.about-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: about-marquee 40s linear infinite;
+}
+
+.about-marquee__item {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+  font-weight: 600;
+  font-size: 2.25rem;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  background: linear-gradient(90deg, #607ed8, #9ab0f3 40%, #feb995);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.about-marquee__item::after {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--g-stat);
+}
+
+.about-marquee__item--ghost {
+  background: linear-gradient(90deg, #9ab0f3, #d4c2fa 60%, #feb995);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes about-marquee {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-marquee__track { animation: none; }
+}
+
+/* ======================= Разделы на всю ширину ======================= */
+.about-wide {
+  padding-inline: var(--about-pad);
+}
+
+.about-block {
+  margin-top: 60px;
+}
+
+/* ---------- 3. Команда экспертов ---------- */
+.about-experts__head {
+  display: grid;
+  gap: 16px;
+}
+
+.about-experts__intro {
+  color: var(--c-text-2);
+  font-size: 0.875rem;
+  line-height: 20px;
+}
+
+.about-experts__body {
+  display: grid;
+  gap: 24px;
+  margin-top: 30px;
+}
+
+.about-experts__visual {
+  position: relative;
+}
+
+.about-experts__media {
+  aspect-ratio: 4 / 3.4;
+}
+
+.about-chip {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--about-r);
+  background: var(--c-white);
+  box-shadow: var(--shadow-float);
+}
+
+.about-chip--a {
+  left: 12px;
+  bottom: 12px;
+}
+
+.about-chip--b {
+  right: 12px;
+  top: 12px;
+  padding: 8px 14px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.about-chip__num {
+  font-weight: 700;
+  font-size: 2.25rem;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.about-chip__text {
+  font-weight: 600;
+  font-size: 0.8125rem;
+  line-height: 17px;
+}
+
+.about-chip__text small {
+  display: block;
+  color: var(--c-text-muted);
+  font-weight: 500;
+  font-size: 0.6875rem;
+  line-height: 15px;
+}
+
+.about-chip__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c-success);
+  box-shadow: 0 0 0 4px rgba(47, 158, 91, 0.18);
+}
+
+/* Шаги — вертикальная линия-маршрут */
+.about-steps {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  counter-reset: step;
+}
+
+.about-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  column-gap: 16px;
+  padding: 14px 16px 14px 14px;
+  border-radius: var(--about-r);
+  background: var(--c-bg-soft);
+  counter-increment: step;
+  transition: background var(--t-fast), box-shadow var(--t-fast);
+}
+
+.about-step::before {
+  content: counter(step, decimal-leading-zero);
+  grid-row: span 2;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--g-brand-round);
+  color: var(--c-white);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  line-height: 1;
+}
+
+.about-step:nth-child(2)::before { background: var(--g-tab-diagnostics); }
+.about-step:nth-child(3)::before { background: var(--g-tab-tests); }
+.about-step:nth-child(4)::before { background: var(--g-tab-surgery); }
+
+@media (hover: hover) {
+  .about-step:hover {
+    background: var(--c-white);
+    box-shadow: var(--shadow-card);
+  }
+}
+
+.about-step__title {
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 22px;
+  letter-spacing: -0.02em;
+}
+
+.about-step__text {
+  color: var(--c-text-2);
+  font-size: 0.8125rem;
+  line-height: 18px;
+}
+
+.about-experts__cta {
+  width: 100%;
+  margin-top: 24px;
+}
+
+/* ---------- 4. Факты: bento ---------- */
+.about-facts__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px 30px;
+}
+
+.about-facts__note {
+  max-width: 340px;
+  color: var(--c-text-2);
+  font-size: 0.875rem;
+  line-height: 20px;
+}
+
+.about-bento {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.about-tile {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  min-width: 0;
+  min-height: 150px;
+  padding: 18px;
+  overflow: hidden;
+  border-radius: var(--about-r);
+  background: var(--g-stat);
+  color: var(--c-white);
+}
+
+.about-tile__value {
+  font-weight: 700;
+  font-size: 2.5rem;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+
+.about-tile__value sup {
+  font-size: 0.45em;
+  vertical-align: 0.9em;
+  margin-left: 3px;
+}
+
+.about-tile__label {
+  font-weight: 600;
+  font-size: 0.8125rem;
+  line-height: 18px;
+}
+
+/* площадь — с фото здания */
+.about-tile--area {
+  grid-column: 1 / -1;
+  min-height: 300px;
+  background: var(--c-brand-dark);
+}
+
+.about-tile__bg {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-tile--area::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(20deg, rgba(60, 84, 158, 0.85) 10%, rgba(154, 176, 243, 0.25) 60%, rgba(254, 185, 149, 0.2));
+}
+
+.about-tile--area .about-tile__value {
+  display: block;
+  font-size: 4rem;
+}
+
+.about-tile__tag {
+  align-self: flex-start;
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  font-weight: 600;
+  font-size: 0.75rem;
+  line-height: 16px;
+}
+
+.about-tile--clinics { background: var(--g-stat-area); }
+.about-tile--directions { background: var(--g-tab-tests); }
+.about-tile--patients { background: var(--g-tab-surgery); }
+
+.about-tile--year {
+  background: var(--c-bg-soft);
+  color: var(--c-text);
+}
+
+.about-tile--year .about-tile__value {
+  background: var(--g-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.about-tile--year .about-tile__label {
+  color: var(--c-text-2);
+}
+
+
+.about-tile--place {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 0;
+  background: var(--g-warm);
+  color: var(--c-text);
+}
+
+.about-tile--place::after {
+  display: none;
+}
+
+.about-tile__pin {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--g-brand-round);
+}
+
+.about-tile__pin::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--c-white);
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg) translate(1px, -1px);
+}
+
+.about-tile--place .about-tile__label {
+  font-size: 0.875rem;
+  line-height: 19px;
+}
+
+.about-tile--place .about-tile__label b {
+  display: block;
+  font-size: 1rem;
+  line-height: 22px;
+  letter-spacing: -0.02em;
+}
+
+.about-tile__link {
+  margin-left: auto;
+  color: var(--c-text-brand);
+  font-weight: 600;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+/* ---------- 5. Команда ЦЭМ ---------- */
+.about-team__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px 30px;
+}
+
+.about-person {
+  min-width: 0;
+}
+
+.about-person__photo {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 4;
+  background: var(--g-stat);
+  transition: box-shadow var(--t), transform var(--t);
+}
+
+.about-person:nth-child(4n + 2) .about-person__photo { background: var(--g-tab-tests); }
+.about-person:nth-child(4n + 3) .about-person__photo { background: var(--g-stat-area); }
+.about-person:nth-child(4n + 4) .about-person__photo { background: var(--g-tab-surgery); }
+
+.about-person__initials {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.22);
+  color: var(--c-white);
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.about-person__index {
+  position: absolute;
+  left: 16px;
+  top: 14px;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 700;
+  font-size: 0.875rem;
+  line-height: 1;
+}
+
+@media (hover: hover) {
+  .about-person:hover .about-person__photo {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-card);
+  }
+}
+
+.about-person__name {
+  margin-top: 16px;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 22px;
+  letter-spacing: -0.02em;
+}
+
+.about-person__role {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  background: var(--c-tag-lilac);
+  font-weight: 600;
+  font-size: 0.6875rem;
+  line-height: 15px;
+}
+
+.about-person:nth-child(4n + 2) .about-person__role { background: var(--c-tag-green); }
+.about-person:nth-child(4n + 3) .about-person__role { background: var(--c-tag-peach); }
+.about-person:nth-child(4n + 4) .about-person__role { background: var(--c-tag-olive); }
+
+.about-person__text {
+  margin-top: 8px;
+  color: var(--c-text-2);
+  font-size: 0.75rem;
+  line-height: 16px;
+}
+
+.about-wide + .contacts {
+  margin-top: 70px;
+}
+
+/* ======================= Планшет ======================= */
+@media (min-width: 650px) {
+  .about-bento {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .about-video {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (min-width: 1050px) {
+  .about-intro__grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 40px;
+  }
+
+  .about-experts__head {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 60px;
+  }
+
+  .about-experts__body {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .about-experts__media {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 420px;
+  }
+
+  .about-experts__aside {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .about-steps {
+    flex: 1;
+    align-content: space-between;
+  }
+
+  .about-experts__cta {
+    width: auto;
+  }
+}
+
+/* ======================= Desktop ======================= */
+@media (min-width: 1100px) {
+  .page-about {
+    --about-pad: 40px;
+  }
+
+  /* первый экран: колонка растягивается по высоте ряда, акции — у нижнего края видео */
+  .about-top {
+    align-items: stretch;
+  }
+
+  .about-top .band__main,
+  .about-top .band__main.shared-sidebar-main {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch; /* sidebar.js вешает .shared-sidebar-main с align-self:start — возвращаем растяжение */
+  }
+
+  .about-top .page-aside {
+    display: flex;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .about-top .shared-sidebar {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .about-top .shared-sidebar > .podcasts {
+    margin-bottom: 30px;
+  }
+
+  .about-top .shared-sidebar > .promos {
+    margin-top: auto;
+    margin-bottom: 0;
+  }
+
+  .about-intro {
+    flex: 1;
+    padding: 22px 40px 0;
+  }
+
+  .about-intro .page-breadcrumbs {
+    margin-bottom: 24px;
+  }
+
+  .about-intro__title {
+    margin-top: 0;
+    font-size: 3.25rem;
+    line-height: 61px;
+  }
+
+  .about-intro__grid {
+    margin-top: 30px;
+  }
+
+  .about-intro__lead {
+    font-size: 1.75rem;
+    line-height: 36px;
+  }
+
+  .about-intro__copy {
+    font-size: 1rem;
+    line-height: 27px;
+    letter-spacing: -0.01em;
+  }
+
+  .about-video {
+    min-height: 440px;
+    aspect-ratio: auto;
+    margin-top: 40px;
+  }
+
+  .about-video__badge {
+    margin: 26px;
+    padding: 10px 20px;
+    font-size: 1rem;
+    line-height: 22px;
+  }
+
+  .about-video__bar {
+    gap: 18px;
+    margin: 26px;
+    padding: 12px 26px 12px 12px;
+  }
+
+  .about-video__bar .play-btn {
+    width: 75px;
+    height: 75px;
+  }
+
+  .about-video__caption {
+    max-width: 320px;
+    font-size: 1.125rem;
+    line-height: 25px;
+    letter-spacing: -0.02em;
+  }
+
+  .about-marquee {
+    margin-top: 60px;
+    padding-block: 16px;
+  }
+
+  .about-marquee__item {
+    gap: 40px;
+    padding-right: 40px;
+    font-size: 4.5rem;
+  }
+
+  .about-marquee__item::after {
+    width: 22px;
+    height: 22px;
+  }
+
+  .about-block {
+    margin-top: 100px;
+  }
+
+  .about-h2 {
+    margin-top: 0;
+    font-size: 3.5rem;
+    line-height: 1.05;
+  }
+
+  .about-experts__intro {
+    font-size: 1rem;
+    line-height: 27px;
+    letter-spacing: -0.01em;
+  }
+
+  .about-experts__body {
+    margin-top: 44px;
+    gap: 30px;
+  }
+
+  .about-chip--a {
+    left: 24px;
+    bottom: 24px;
+    padding: 16px 22px;
+  }
+
+  .about-chip--b {
+    right: 24px;
+    top: 24px;
+  }
+
+  .about-chip__num {
+    font-size: 3rem;
+  }
+
+  .about-chip__text {
+    font-size: 0.9375rem;
+    line-height: 20px;
+  }
+
+  .about-chip__text small {
+    font-size: 0.8125rem;
+    line-height: 17px;
+  }
+
+  .about-step {
+    grid-template-columns: 56px minmax(0, 1fr);
+    column-gap: 20px;
+    padding: 18px 22px 18px 18px;
+  }
+
+  .about-step::before {
+    width: 56px;
+    height: 56px;
+    font-size: 1.0625rem;
+  }
+
+  .about-step__title {
+    font-size: 1.25rem;
+    line-height: 26px;
+  }
+
+  .about-step__text {
+    font-size: 0.875rem;
+    line-height: 19px;
+  }
+
+  .about-experts__cta {
+    min-width: 276px;
+    margin-top: 20px;
+  }
+
+  .about-facts__note {
+    font-size: 1rem;
+    line-height: 24px;
+  }
+
+  .about-bento {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: 210px;
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .about-tile {
+    min-height: 0;
+    padding: 28px 30px;
+  }
+
+  .about-tile--area {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .about-tile--area .about-tile__value {
+    font-size: 7.5rem;
+    letter-spacing: -0.06em;
+  }
+
+  .about-tile__value {
+    font-size: 4.25rem;
+  }
+
+  .about-tile__label {
+    font-size: 1rem;
+    line-height: 22px;
+  }
+
+  .about-tile__tag {
+    font-size: 0.875rem;
+    padding: 8px 16px;
+  }
+
+  .about-tile--place {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    gap: 22px;
+    padding: 22px 30px;
+  }
+
+  .about-bento > .about-tile--place {
+    height: auto;
+  }
+
+  .about-tile--place .about-tile__label b {
+    font-size: 1.375rem;
+    line-height: 28px;
+  }
+
+  .about-person__name {
+    margin-top: 20px;
+    font-size: 1.25rem;
+    line-height: 28px;
+  }
+
+  .about-person__role {
+    font-size: 0.75rem;
+    line-height: 16px;
+  }
+
+  .about-person__text {
+    font-size: 0.875rem;
+    line-height: 20px;
+  }
+
+  .about-wide + .contacts {
+    margin-top: 100px;
+  }
+}
+
+@media (min-width: 1100px) {
+  /* последняя строка bento (адрес) — по содержимому */
+  .about-bento {
+    grid-template-rows: 210px 210px auto;
+  }
+}
+
+/* ======================= 01. 3D-схема здания (js/pages/about-map.js) ======================= */
+.about-tour__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px 30px;
+}
+
+.about-tour__note {
+  max-width: 380px;
+  color: var(--c-text-2);
+  font-size: 0.875rem;
+  line-height: 20px;
+}
+
+.am {
+  display: grid;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.am-panel {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  min-width: 0;
+}
+
+.am-search {
+  position: relative;
+  display: block;
+}
+
+.am-search__icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  transform: translateY(-50%);
+  color: var(--c-icon-muted);
+  pointer-events: none;
+}
+
+.am-search__input {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px 0 42px;
+  border: 1px solid var(--c-border-light);
+  border-radius: var(--about-r);
+  background: var(--c-white);
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--c-text);
+  transition: border-color var(--t-fast), box-shadow var(--t-fast);
+}
+
+.am-search__input:focus {
+  outline: none;
+  border-color: var(--c-brand);
+  box-shadow: var(--focus-ring);
+}
+
+.am-floors {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.am-floor {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  height: 44px;
+  padding: 0;
+  text-align: center;
+  border: 1px solid var(--c-divider);
+  border-radius: var(--about-r);
+  background: var(--c-white);
+  color: var(--c-text);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast);
+}
+
+.am-floor[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--g-brand);
+  color: var(--c-white);
+}
+
+
+@media (hover: hover) {
+  .am-floor:not([aria-pressed="true"]):hover {
+    border-color: var(--c-brand-light);
+    color: var(--c-brand-dark);
+  }
+}
+
+.am-floor:focus-visible,
+.am-ctrl:focus-visible,
+.am-list__item:focus-visible,
+.am-svg:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+
+
+
+
+
+.am-list {
+  display: grid;
+  gap: 2px;
+  margin-inline: -8px; /* пункты с подсветкой — по ширине панели, текст на одной линии с поиском */
+}
+
+.am-list__item {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 8px;
+  border-radius: var(--about-r);
+  background: transparent;
+  color: var(--c-text);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  line-height: 18px;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--t-fast);
+}
+
+.am-list__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--am-c);
+}
+
+.am-list__floor {
+  min-width: 26px;
+  padding: 2px 6px;
+  border-radius: var(--r-pill);
+  background: var(--c-bg-soft);
+  color: var(--c-text-2);
+  font-size: 0.6875rem;
+  text-align: center;
+}
+
+.am-list__item.is-active,
+.am-list__item:hover {
+  background: var(--c-bg-soft);
+}
+
+.am-list__item.is-active {
+  box-shadow: inset 3px 0 0 var(--am-c);
+}
+
+.am-list__empty {
+  padding: 10px 12px;
+  color: var(--c-text-muted);
+  font-size: 0.8125rem;
+}
+
+.am-stage {
+  position: relative;
+  min-width: 0;
+  height: 400px;
+  overflow: visible;
+}
+
+.am-stage__title {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 14px;
+  right: 16px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 20px;
+  pointer-events: none;
+}
+
+.am-svg {
+  display: block;
+  overflow: visible;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.am-svg:active {
+  cursor: grabbing;
+}
+
+.am-svg .am-zone {
+  cursor: pointer;
+}
+
+.am-svg .am-pin {
+  cursor: pointer;
+}
+
+.am-pin__label {
+  fill: var(--c-text);
+  font-family: var(--font);
+  font-weight: 600;
+  font-size: 13px;
+  paint-order: stroke;
+  stroke: rgba(255, 255, 255, 0.92);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.am-pin__label.is-active {
+  font-size: 14px;
+}
+
+.am-pin__wc {
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 9px;
+}
+
+.am-stack__label {
+  fill: var(--c-text);
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.am-stack__label.is-current {
+  fill: var(--c-brand);
+}
+
+.am-stack__sub {
+  fill: var(--c-text-2);
+  font-family: var(--font);
+  font-weight: 500;
+  font-size: 12px;
+}
+
+.am-svg .am-slab {
+  cursor: pointer;
+}
+
+.am-controls {
+  position: absolute;
+  z-index: 1;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--about-r);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: var(--shadow-float);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.am-ctrl {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  border-radius: var(--about-r);
+  background: transparent;
+  color: var(--c-brand-dark);
+  font: inherit;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background var(--t-fast);
+}
+
+.am-ctrl--text {
+  font-size: 0.75rem;
+}
+
+.am-ctrl:hover,
+.am-ctrl[aria-pressed="true"] {
+  background: var(--c-bg-soft);
+}
+
+.am-hint {
+  display: none;
+  position: absolute;
+  left: 16px;
+  bottom: 18px;
+  color: var(--c-text-muted);
+  font-size: 0.75rem;
+  pointer-events: none;
+}
+
+.am-card {
+  position: absolute;
+  z-index: 2;
+  left: 12px;
+  right: 12px;
+  bottom: 60px;
+  padding: 16px 18px 18px;
+  border-radius: var(--about-r);
+  background: var(--c-white);
+  box-shadow: var(--shadow-float);
+  border-top: 3px solid var(--am-c, var(--c-brand));
+  animation: am-card-in var(--t) both;
+}
+
+.am-card[hidden] {
+  display: none;
+}
+
+@keyframes am-card-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+.am-card__close {
+  position: absolute;
+  right: 8px;
+  top: 6px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: var(--c-text-muted);
+  font-size: 1.375rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.am-card__cat {
+  color: var(--am-c, var(--c-brand));
+  font-weight: 700;
+  font-size: 0.6875rem;
+  line-height: 15px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.am-card__title {
+  margin-top: 6px;
+  padding-right: 24px;
+  font-weight: 600;
+  font-size: 1.0625rem;
+  line-height: 23px;
+  letter-spacing: -0.02em;
+}
+
+.am-card__meta {
+  margin-top: 4px;
+  color: var(--c-text-muted);
+  font-size: 0.75rem;
+  line-height: 16px;
+}
+
+.am-card__text {
+  margin-top: 8px;
+  color: var(--c-text-2);
+  font-size: 0.8125rem;
+  line-height: 19px;
+}
+
+.am-card__btn {
+  margin-top: 14px;
+}
+
+.am-card__btn[hidden] {
+  display: none;
+}
+
+/* телефон: поиск и этажи — над схемой, список — под ней */
+@media (max-width: 1049.98px) {
+  .am-panel {
+    display: contents;
+  }
+
+  .am-search { order: 1; }
+  .am-floors { order: 2; }
+  .am-stage { order: 4; }
+  .am-list { order: 5; }
+}
+
+@media (min-width: 650px) {
+  .am-stage {
+    height: 620px;
+  }
+
+  .am-hint {
+    display: block;
+  }
+
+  .am-card {
+    left: auto;
+    right: 16px;
+    top: 56px;
+    bottom: auto;
+    width: 300px;
+  }
+}
+
+@media (min-width: 1050px) {
+  .am {
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .am-panel {
+    align-self: start; /* панель по содержимому — поля сверху и снизу одинаковые */
+    padding: 20px 20px 12px;
+    border: 1px solid var(--c-divider);
+    border-radius: var(--about-r);
+    background: var(--c-white);
+  }
+
+}
+
+@media (min-width: 1100px) {
+  .about-tour__note {
+    font-size: 1rem;
+    line-height: 24px;
+  }
+
+  .am {
+    margin-top: 40px;
+  }
+
+  .am-stage {
+    height: 720px;
+  }
+
+  .am-stage__title {
+    left: 0;
+    top: 0;
+    font-size: 1rem;
+  }
+
+  .am-controls {
+    right: 0;
+    bottom: 0;
+  }
+
+  .am-hint {
+    left: 0;
+    bottom: 8px;
+  }
+
+  .am-card {
+    right: 0;
+    top: 44px;
+    width: 320px;
+    padding: 20px 22px 22px;
+  }
+}
+
+
+/* ======================= 02. Миссия: фото руководителя + карточка ======================= */
+.about-mission {
+  display: grid;
+  gap: 10px;
+}
+
+.about-mission__person {
+  position: relative;
+  margin: 0;
+  min-height: 360px;
+  overflow: hidden;
+  border-radius: var(--about-r);
+  background: var(--c-bg-soft);
+}
+
+.about-mission__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+.about-mission__person::after {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(180deg, rgba(38, 38, 38, 0), rgba(38, 38, 38, 0.62));
+  pointer-events: none;
+}
+
+.about-mission__caption {
+  position: absolute;
+  z-index: 1;
+  left: 20px;
+  right: 20px;
+  bottom: 18px;
+  display: grid;
+  gap: 2px;
+  color: var(--c-white);
+}
+
+.about-mission__name {
+  font-weight: 600;
+  font-size: 1.125rem;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+}
+
+.about-mission__role {
+  font-size: 0.8125rem;
+  line-height: 18px;
+  opacity: 0.9;
+}
+
+.about-mission__card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 26px 22px 28px;
+  border-radius: var(--about-r);
+  background: linear-gradient(90deg, #c8b9e6 0%, #e0b9c4 55%, #ecb8a3 100%);
+  color: var(--c-white);
+}
+
+.about-mission__label {
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 22px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.about-mission__lead {
+  max-width: 640px;
+  font-weight: 500;
+  font-size: 1.625rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.about-mission__text {
+  max-width: 560px;
+  margin-top: 16px;
+  font-size: 0.875rem;
+  line-height: 20px;
+  opacity: 0.92;
+}
+
+/* ======================= 05. Команда — лента со стрелками (carousels.js) ======================= */
+.about-team__head {
+  align-items: flex-end;
+}
+
+.about-team__head .slider-nav {
+  margin-left: auto;
+}
+
+.about-team__list {
+  gap: 10px;
+  margin-top: 28px;
+  margin-inline: calc(-1 * var(--about-pad));
+  padding-inline: var(--about-pad);
+  scroll-padding-inline: var(--about-pad);
+}
+
+.about-team__list > .about-person {
+  width: min(72vw, 280px);
+}
+
+.about-team .dots {
+  margin-top: 20px;
+}
+
+/* ======================= Запись на приём + новости ======================= */
+.about-booking {
+  margin-top: 60px;
+}
+
+.about-booking + .contacts {
+  margin-top: 50px;
+}
+
+@media (min-width: 650px) {
+  .about-team__list > .about-person {
+    width: calc((100% - 2 * 10px) / 2.4);
+  }
+}
+
+@media (min-width: 1050px) {
+  .about-mission {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 16px;
+  }
+
+  .about-mission__person {
+    min-height: 460px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .about-mission__caption {
+    left: 28px;
+    right: 28px;
+    bottom: 26px;
+  }
+
+  .about-mission__name {
+    font-size: 1.375rem;
+    line-height: 28px;
+  }
+
+  .about-mission__role {
+    font-size: 0.9375rem;
+    line-height: 20px;
+  }
+
+  .about-mission__card {
+    padding: 40px 40px 44px;
+  }
+
+  .about-mission__label {
+    font-size: 1.75rem;
+    line-height: 34px;
+    letter-spacing: 0.03em;
+  }
+
+  .about-mission__lead {
+    font-size: 2.625rem;
+    line-height: 1.17;
+  }
+
+  .about-mission__text {
+    margin-top: 20px;
+    font-size: 1rem;
+    line-height: 26px;
+  }
+
+  .about-team__list {
+    gap: 20px;
+    margin-top: 44px;
+    margin-inline: 0;
+    padding-inline: 0;
+    scroll-padding-inline: 0;
+  }
+
+  .about-team__list > .about-person {
+    /* 3 карточки и край четвёртой — видно, что лента листается */
+    width: calc((100% - 3 * 20px) / 3.35);
+  }
+
+  .about-booking {
+    margin-top: 100px;
+    align-items: stretch;
+  }
+
+  /* sidebar.js ставит колонке align-self:start — форма тянется по высоте новостей */
+  .about-booking .band__main,
+  .about-booking .band__main.shared-sidebar-main {
+    align-self: stretch;
+    display: flex;
+  }
+
+  .about-booking .booking {
+    flex: 1;
+  }
+
+  .about-booking .page-aside {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .about-booking .shared-sidebar > .news {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  .about-booking + .contacts {
+    margin-top: 100px;
+  }
+}

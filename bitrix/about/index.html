@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    /* iPhone / iPad: Safari увеличивает страницу при фокусе на поле с кеглем меньше 16 px (у нас 14, как в макете) — и рисует
+       курсор не там (окно записи закреплено на экране). maximum-scale=1 только для iOS: автоувеличение отключается,
+       увеличение пальцами iOS всё равно разрешает; на Android и desktop масштаб не ограничивается */
+    (function () {
+      var n = navigator, ios = /iP(hone|od|ad)/.test(n.userAgent) || (n.platform === "MacIntel" && n.maxTouchPoints > 1);
+      if (ios) document.querySelector('meta[name="viewport"]').setAttribute("content", "width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover");
+    })();
+  </script>
+  <title>О центре — Центр экспертной медицины</title>
+  <meta name="description" content="Центр экспертной медицины в Санкт-Петербурге: миссия, команда, факты и цифры. Здоровье без паузы — диагностика, лечение и профилактика для всей семьи под одной крышей.">
+  <meta name="theme-color" content="#3c549e">
+  <link rel="icon" href="/local/templates/cem/v12/assets/images/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Центр экспертной медицины">
+  <meta property="og:title" content="О центре — Центр экспертной медицины">
+  <meta property="og:description" content="Здоровье без паузы: диагностика, лечение и профилактика для всей семьи под одной крышей.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"MedicalClinic","name":"Центр экспертной медицины","alternateName":"ЦЭМ","telephone":"+78009876754","email":"hello@cem.ru","address":{"@type":"PostalAddress","streetAddress":"Светлановский проспект, 83","addressLocality":"Санкт-Петербург","addressCountry":"RU"}}</script>
+  <link rel="preload" href="/local/templates/cem/v12/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="/local/templates/cem/v12/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="stylesheet" href="/local/templates/cem/v12/style/style.css?v=85645779904b">
+  <script type="module" src="/local/templates/cem/v12/js/script.js?v=1a3cd24e89f0"></script>
+  <script src="/local/templates/cem/v12/js/cms-integration.js?v=80a1ceac1cca" defer=""></script>
+  <link rel="stylesheet" href="/local/templates/cem/v12/style/pages/catalogues.css?v=1795423652">
+  <script src="/local/templates/cem/v12/js/page-catalogues.js?v=1795423652" defer=""></script>
+  <link rel="stylesheet" href="/local/templates/cem/v12/style/pages/details.css?v=1795423652">
+  <link rel="stylesheet" href="/local/templates/cem/v12/style/components/sidebar.css?v=1795423652">
+  <link rel="stylesheet" href="/local/templates/cem/v12/style/components/breadcrumbs.css?v=1795423652">
+  <!-- новая страница -->
+  <link rel="stylesheet" href="/local/templates/cem/v12/style/pages/about.css?v=20261123-7">
+</head>
+
+<body class="page page-batch page-about" id="top"><a class="skip-link" href="#main">Перейти к содержанию</a><header data-block="header" class="header">
+    <a class="logo header__logo" href="/" aria-label="Центр экспертной медицины — на главную"><span class="logo__mark"><svg class="logo__letters" aria-hidden="true" focusable="false">
+          <use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-logo-letters"></use>
+        </svg></span><svg class="logo__name" aria-hidden="true" focusable="false">
+        <use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-logo-name"></use>
+      </svg></a>
+    <nav class="header__nav nav" aria-label="Основное меню">
+      <ul class="nav__list">
+        <li class="nav__item" data-dropdown=""><button class="nav__link" type="button" aria-expanded="false" aria-controls="nav-sub-0">О центре<svg class="nav__chevron" aria-hidden="true" focusable="false">
+              <use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-chevron-down"></use>
+            </svg></button>
+          <ul class="nav__dropdown" id="nav-sub-0" hidden="">
+            <li><a class="nav__sublink" href="/about/" aria-current="page">История центра</a></li>
+            <li><a class="nav__sublink" href="/feedback/">Написать руководству</a></li>
+            <li><a class="nav__sublink" href="/doctors/">Команда</a></li>
+            <li><a class="nav__sublink" href="/partners/">Клиники-партнёры</a></li>
+          </ul>
+        </li>
+        <li class="nav__item" data-dropdown=""><button class="nav__link" type="button" aria-expanded="false" aria-controls="nav-sub-1">Сервисы<svg class="nav__chevron" aria-hidden="true" focusable="false">
+              <use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-chevron-down"></use>
+            </svg></button>
+          <ul class="nav__dropdown" id="nav-sub-1" hidden="">
+            <li><a class="nav__sublink" href="/services/">Аптека «Медис»</a></li>
+            <li><a class="nav__sublink" href="/services/">Салон оптики</a></li>
+            <li><a class="nav__sublink" href="/personal/">Личный кабинет</a></li>
+          </ul>
+        </li>
+        <li class="nav__item" data-dropdown=""><button class="nav__link" type="button" aria-expanded="false" aria-controls="nav-sub-2">Направления<svg class="nav__chevron" aria-hidden="true" focusable="false">
+              <use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-chevron-down"></use>
+            </svg></button>
+          <ul class="nav__dropdown" id="nav-sub-2" hidden="">
+            <li><a class="nav__sublink" href="/directions/">Взрослым</a></li>
+            <li><a class="nav__sublink" href="/directions/?audience=children">Детям</a></li>
+            <li><a class="nav__sublink" href="/diagnostics/">Диагностика</a></li>
+            <li><a class="nav__sublink" href="/analyses/">Анализы</a></li>
+            <li><a class="nav__sublink" href="/operations/">Операции</a></li>
+          </ul>
+        </li>
+        <li class="nav__item" data-dropdown=""><button class="nav__link" type="button" aria-expanded="false" aria-controls="nav-sub-3">Центры компетенций<svg class="nav__chevron" aria-hidden="true" focusable="false">
+              <use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-chevron-down"></use>
+            </svg></button>
+          <ul class="nav__dropdown" id="nav-sub-3" hidden="">
+            <li><a class="nav__sublink" href="/search/?q=%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%BF%D1%80%D0%BE%D1%84%D0%B8%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%86%D0%B5%D0%BD%D1%82%D1%80">Многопрофильный центр</a></li>
+            <li><a class="nav__sublink" href="/search/?q=%D0%9E%D1%84%D1%82%D0%B0%D0%BB%D1%8C%D0%BC%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D1%86%D0%B5%D0%BD%D1%82%D1%80">Офтальмологический центр</a></li>
+            <li><a class="nav__sublink" href="/search/?q=%D0%A6%D0%B5%D0%BD%D1%82%D1%80%20%D0%B3%D0%B8%D0%BD%D0%B5%D0%BA%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D0%B8">Центр гинекологии</a></li>
+            <li><a class="nav__sublink" href="/search/?q=%D0%A1%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D1%86%D0%B5%D0%BD%D1%82%D1%80">Стоматологический центр</a></li>
+            <li><a class="nav__sublink" href="/search/?q=%D0%A5%D0%B8%D1%80%D1%83%D1%80%D0%B3%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D1%86%D0%B5%D0%BD%D1%82%D1%80">Хирургический центр</a></li>
+            <li><a class="nav__sublink" href="/search/?q=%D0%9A%D0%BE%D1%81%D0%BC%D0%B5%D1%82%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F">Косметология</a></li>
+          </ul>
+        </li>
+        <li class="nav__item"><a class="nav__link" href="/search/?q=%D0%92%D1%82%D0%BE%D1%80%D0%BE%D0%B5%20%D0%BC%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5">Второе мнение</a></li>
+        <li class="nav__item" data-dropdown=""><button class="nav__link" type="button" aria-expanded="false" aria-controls="nav-sub-5">Медиа<svg class="nav__chevron" aria-hidden="true" focusable="false">
+              <use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-chevron-down"></use>
+            </svg></button>
+          <ul class="nav__dropdown" id="nav-sub-5" hidden="">
+            <li><a class="nav__sublink" href="/podcasts/">Подкасты</a></li>
+            <li><a class="nav__sublink" href="/search/?q=%D0%A1%D1%82%D0%B0%D1%82%D1%8C%D0%B8">Статьи</a></li>
+            <li><a class="nav__sublink" href="/search/?q=%D0%9D%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D0%B8">Новости</a></li>
+          </ul>
+        </li>
+      </ul>
+      <ul class="nav__tags">
+        <li><a class="hashtag hashtag--sm" href="/search/?q=%23%D1%80%D0%B5%D0%BF%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%86%D0%B8%D1%8F">#репродукция</a></li>
+        <li><a class="hashtag hashtag--sm" href="/search/?q=%23%D1%81%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F">#стоматология</a></li>
+        <li><a class="hashtag hashtag--sm" href="/search/?q=%23%D0%B0%D1%82%D0%BB%D0%B0%D1%81_%D0%B7%D0%B4%D0%BE%D1%80%D0%BE%D0%B2%D1%8C%D1%8F">#атлас_здоровья</a></li>
+      </ul>
+    </nav>
+    <div class="header__actions">
+      <div class="contact-pair">
+        <a class="contact-pair__main" href="tel:88009876754">8&nbsp;800&nbsp;987&nbsp;67&nbsp;54</a>
+        <button class="contact-pair__sub" type="button" data-sheet-open="callback-sheet"><span class="ul">Заказать
+            звонок</span></button>
+      </div>
+      <div class="contact-pair contact-pair--booking">
+        <button class="contact-pair__main" type="button" data-sheet-open="booking-sheet">Записаться</button>
+        <span class="contact-pair__sub" aria-hidden="true"><span class="ul">На приём в ЦЭМ</span></span>
+      </div>
+    </div>
+    <div class="header__mobile">
+      <div class="header__call">
+        <button class="header__callback" type="button" data-sheet-open="callback-sheet"><span class="ul">Заказать
+            звонок</span></button>
+        <a class="header__phone" href="tel:88009876754">8&nbsp;800&nbsp;987&nbsp;67&nbsp;54</a>
+      </div>
+      <a class="round-btn round-btn--soft" href="tel:88009876754" aria-label="Позвонить: 8 800 987 67 54"><svg class="round-btn__icon" aria-hidden="true" focusable="false">
+          <use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-phone"></use>
+        </svg></a>
+      <button class="round-btn round-btn--soft header__menu-btn" type="button" data-sheet-open="menu-sheet" aria-expanded="false" aria-controls="menu-sheet" aria-label="Меню">
+        <svg class="round-btn__icon header__menu-icon" aria-hidden="true" focusable="false">
+          <use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-menu"></use>
+        </svg><svg class="round-btn__icon header__close-icon" aria-hidden="true" focusable="false">
+          <use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-close"></use>
+        </svg></button>
+    </div>
+  </header><div class="layout"><aside data-block="rail" class="rail" aria-label="Быстрый доступ">
+      <div class="rail__sticky">
+        <a class="rail__logo" href="#top" aria-hidden="true" tabindex="-1"><svg class="rail__logo-letters" aria-hidden="true" focusable="false">
+            <use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-logo-letters"></use>
+          </svg></a>
+        <button class="rail__search" type="button" data-sheet-open="search-sheet" aria-label="Поиск по сайту"><svg class="rail__search-icon" aria-hidden="true" focusable="false">
+            <use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-search"></use>
+          </svg></button>
+        <nav aria-label="Дополнительное меню">
+          <ul class="rail__links">
+            <li><a class="rail__link" href="#promos">Акции</a></li>
+            <li><a class="rail__link" href="/search/?q=%D0%9E%D1%82%D0%B7%D1%8B%D0%B2%D1%8B">Отзывы</a></li>
+            <li><a class="rail__link" href="#contacts">Контакты</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="rail__social-group" role="group" aria-label="Мы в соцсетях">
+        <ul class="rail__socials">
+          <li><a class="social" href="/search/" aria-label="3D-тур по центру"><svg class="social__icon social__icon--3d" aria-hidden="true" focusable="false">
+                <use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-soc-3d"></use>
+              </svg></a></li>
+          <li><a class="social" href="/search/" aria-label="ВКонтакте"><svg class="social__icon" aria-hidden="true" focusable="false">
+                <use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-soc-vk"></use>
+              </svg></a></li>
+          <li><a class="social" href="/search/" aria-label="Rutube"><svg class="social__icon social__icon--rutube" aria-hidden="true" focusable="false">
+                <use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-soc-rutube"></use>
+              </svg></a></li>
+          <li><a class="social" href="/search/" aria-label="VK Видео"><svg class="social__icon social__icon--vkvideo" aria-hidden="true" focusable="false">
+                <use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-soc-vkvideo"></use>
+              </svg></a></li>
+          <li><a class="social" href="/search/" aria-label="MAX"><img class="social__img" src="/local/templates/cem/v12/assets/images/social-max.png" alt="" width="24" height="24"></a></li>
+        </ul>
+      </div>
+    </aside><div class="layout__content"><main class="main page-main" id="main"><div class="band band--top page-columns about-top"><div class="band__main page-body">
+
+<!-- ================= О ЦЕНТРЕ: первый экран ================= -->
+          <section data-block="about-intro" class="about-intro" aria-labelledby="about-title">
+            <nav class="page-breadcrumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><svg class="page-breadcrumbs__arrow" aria-hidden="true" focusable="false"><use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-chevron-down"></use></svg><span aria-current="page">О центре</span></nav>
+                        <h1 class="hero__title about-intro__title" id="about-title">О&nbsp;Центре экспертной медицины</h1>
+            <div class="about-intro__grid">
+              <p class="about-intro__lead">Ваша жизнь не&nbsp;останавливается из-за здоровья. И&nbsp;забота о&nbsp;нём тоже не&nbsp;должна.</p>
+              <div class="about-intro__copy">
+                <p>Когда педиатр в&nbsp;одном месте, а&nbsp;свои врачи&nbsp;— в&nbsp;другом, анализы теряются и&nbsp;истории не&nbsp;стыкуются. <b>«Здоровье без паузы»</b>&nbsp;— забота о&nbsp;всей семье в&nbsp;одном месте: непрерывно, удобно и&nbsp;рядом.</p>
+              </div>
+            </div>
+            <!-- Видео: пока обзорный ролик и постер с главной (#video-modal ниже). Заменить на эмоциональное видео со специалистами.
+                 На desktop блок тянется до низа ряда — его низ совпадает с низом правой колонки (подкасты + акции). -->
+            <div class="about-video">
+              <img class="about-video__img" src="/local/templates/cem/v12/assets/video/tour-poster.webp" alt="Центр экспертной медицины — видеообзор" width="1280" height="720" loading="eager" decoding="async">
+              <div class="about-video__bar">
+                <button class="play-btn" type="button" data-video-open="video-modal" aria-haspopup="dialog" aria-label="Смотреть видео о центре"><svg class="play-btn__icon" aria-hidden="true" focusable="false">
+                    <use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-play"></use>
+                  </svg></button>
+                <p class="about-video__caption">Почему выбирают ЦЭМ&nbsp;— рассказывают наши специалисты</p>
+              </div>
+            </div>
+          </section>
+
+        </div><aside class="band__aside page-aside" aria-label="Материалы центра"><div class="shared-sidebar" data-shared-sidebar=""><section data-block="podcasts" class="aside-block podcasts" aria-labelledby="podcasts-title-sidebar-0" data-carousel="">
+              <div class="aside-block__head">
+                <h2 class="aside-block__title" id="podcasts-title-sidebar-0">Подкаст центра</h2><a class="more-link only-desktop" href="/podcasts/"><span class="ul">/ Все подкасты</span></a><a class="more-link only-mobile" href="/podcasts/"><span class="ul">/ Слушать подкасты</span></a>
+              </div>
+              <ul class="aside-block__list track" data-carousel-track=""><li class="media-card "><a class="media-card__link" href="/podcasts/sovremennaya-stomatologiya-problemy-detskikh-zubov/"><img class="media-card__img" src="/upload/iblock/b7c/z1jzhwssaivw3ygv7fxrc388kfj12ql1.webp" sizes="(min-width: 1100px) 289px, 304px" alt="Современная стоматология: проблемы детских зубов" width="640" height="427" loading="lazy" decoding="async"><span class="media-card__title">Современная стоматология: проблемы детских зубов</span><svg class="icon icon--arrow" aria-hidden="true" focusable="false">
+                      <use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-arrow-right"></use>
+                    </svg></a></li><li class="media-card "><a class="media-card__link" href="/podcasts/ya-privykla-pravda-o-tsistitakh-i-nederzhanii-mochi/"><img class="media-card__img" src="/upload/iblock/8ee/mefvo9h76i23d3291rdug06n0c8iw9bs.webp" sizes="(min-width: 1100px) 289px, 304px" alt="«Я привыкла»: правда о циститах и недержании мочи" width="640" height="488" loading="lazy" decoding="async"><span class="media-card__title">«Я привыкла»: правда о циститах и недержании мочи</span><svg class="icon icon--arrow" aria-hidden="true" focusable="false">
+                      <use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-arrow-right"></use>
+                    </svg></a></li></ul>
+              <div class="dots" data-carousel-dots="" aria-hidden="true"></div>
+            </section><section data-block="promos" class="aside-block promos" id="promos" aria-labelledby="promos-title-sidebar-1" data-carousel="">
+              <div class="aside-block__head">
+                <h2 class="aside-block__title" id="promos-title-sidebar-1">Акции</h2><a class="more-link more-link--promo" href="/offers/"><span class="ul"><span class="only-desktop">/ </span>Больше акций</span></a>
+              </div>
+              <ul class="aside-block__list promos__list track" data-carousel-track=""><li class="promo"><a class="promo__link" href="/offers/demo-offer-review-20261118-diagnostics-3/">
+                    <picture><source media="(max-width: 1099.98px)" srcset="/upload/iblock/416/vrv74h5vppijmjqsv4spnsd3uofara5g.webp" width="612" height="326">
+                      <img class="promo__img" src="/upload/iblock/9e2/usbp95hyh4neivco4u3089v7cniyh2pv.webp" sizes="288px" alt="" width="576" height="342" loading="lazy" decoding="async">
+                    </picture>
+                  </a></li><li class="promo"><a class="promo__link" href="/offers/demo-offer-review-20261118-diagnostics-2/">
+                    <picture><source media="(max-width: 1099.98px)" srcset="/upload/iblock/416/vrv74h5vppijmjqsv4spnsd3uofara5g.webp" width="612" height="326">
+                      <img class="promo__img" src="/upload/iblock/9e2/usbp95hyh4neivco4u3089v7cniyh2pv.webp" sizes="288px" alt="" width="576" height="342" loading="lazy" decoding="async">
+                    </picture>
+                  </a></li></ul>
+              <div class="dots" data-carousel-dots="" aria-hidden="true"></div>
+            </section></div></aside></div>
+
+<!-- ================= О ЦЕНТРЕ: 3D-схема здания (сразу после видео) ================= -->
+        <div class="about-wide">
+          <section data-block="about-tour" class="about-block about-tour" aria-labelledby="about-tour-title" data-about-map>
+            <div class="about-tour__head">
+              <div>
+                <h2 class="about-h2" id="about-tour-title">3D-схема центра</h2>
+              </div>
+              <p class="about-tour__note">Шесть уровней под одной крышей. Выберите этаж, поверните здание и&nbsp;нажмите на&nbsp;объект, чтобы узнать, что там.</p>
+            </div>
+
+            <div class="am">
+              <div class="am-panel">
+                <label class="am-search">
+                  <span class="visually-hidden">Найти на схеме</span>
+                  <svg class="am-search__icon" aria-hidden="true" focusable="false"><use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-search"></use></svg>
+                  <input class="am-search__input" type="search" placeholder="Аптека, МРТ, кафе…" autocomplete="off" data-map-search>
+                </label>
+
+                <div class="am-floors" role="group" aria-label="Этажи">
+                  <button class="am-floor" type="button" data-map-floor="1" aria-pressed="true">1</button>
+                  <button class="am-floor" type="button" data-map-floor="2" aria-pressed="false">2</button>
+                  <button class="am-floor" type="button" data-map-floor="3" aria-pressed="false">3</button>
+                  <button class="am-floor" type="button" data-map-floor="4" aria-pressed="false">4</button>
+                  <button class="am-floor" type="button" data-map-floor="5" aria-pressed="false">5</button>
+                  <button class="am-floor" type="button" data-map-floor="-1" aria-pressed="false" aria-label="Минус первый этаж, паркинг">−1</button>
+                </div>
+
+                <ul class="am-list" data-map-list aria-label="Объекты на этаже"></ul>
+              </div>
+
+              <div class="am-stage">
+                <p class="am-stage__title" data-map-floor-title aria-live="polite"></p>
+                <svg class="am-svg" data-map-svg role="img" aria-label="Изометрическая схема этажа ЦЭМ. Список объектов — слева." tabindex="0"></svg>
+
+                <div class="am-controls" role="group" aria-label="Управление схемой">
+                  <button class="am-ctrl" type="button" data-map-act="left" aria-label="Повернуть влево">⟲</button>
+                  <button class="am-ctrl" type="button" data-map-act="right" aria-label="Повернуть вправо">⟳</button>
+                  <button class="am-ctrl" type="button" data-map-act="in" aria-label="Приблизить">+</button>
+                  <button class="am-ctrl" type="button" data-map-act="out" aria-label="Отдалить">−</button>
+                  <button class="am-ctrl am-ctrl--text" type="button" data-map-act="2d" aria-pressed="false">2D</button>
+                  <button class="am-ctrl am-ctrl--text" type="button" data-map-act="reset">Сброс</button>
+                </div>
+                <p class="am-hint" aria-hidden="true">Потяните, чтобы повернуть</p>
+
+                <div class="am-card" data-map-card hidden>
+                  <button class="am-card__close" type="button" data-card-close aria-label="Закрыть">×</button>
+                  <p class="am-card__cat" data-card-cat></p>
+                  <p class="am-card__title" data-card-title></p>
+                  <p class="am-card__meta" data-card-meta></p>
+                  <p class="am-card__text" data-card-text></p>
+                  <button class="btn btn--primary am-card__btn" type="button" data-sheet-open="booking-sheet" data-card-book>Записаться на&nbsp;приём</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+<!-- ================= О ЦЕНТРЕ: бегущая строка ================= -->
+        <div class="about-marquee" aria-hidden="true">
+          <div class="about-marquee__track">
+            <span class="about-marquee__item">Здоровье без паузы</span><span class="about-marquee__item about-marquee__item--ghost">Вся семья под одной крышей</span><span class="about-marquee__item">Здоровье без паузы</span><span class="about-marquee__item about-marquee__item--ghost">Вся семья под одной крышей</span>
+            <span class="about-marquee__item">Здоровье без паузы</span><span class="about-marquee__item about-marquee__item--ghost">Вся семья под одной крышей</span><span class="about-marquee__item">Здоровье без паузы</span><span class="about-marquee__item about-marquee__item--ghost">Вся семья под одной крышей</span>
+          </div>
+        </div>
+
+<!-- ================= О ЦЕНТРЕ: разделы на всю ширину ================= -->
+        <div class="about-wide">
+
+          <!-- 02. Миссия: слева фото руководителя с подписью, справа — заголовок и текст. ФИО и должность — заменить на реальные -->
+          <section data-block="about-mission" class="about-block about-mission" aria-labelledby="about-mission-title">
+            <figure class="about-mission__person">
+              <img class="about-mission__photo" src="https://images.unsplash.com/photo-1585846416120-3a7354ed7d39?rect=672,586,2397,3196&amp;w=960&amp;h=1280&amp;fit=crop&amp;q=75&amp;auto=format" alt="Андрей Соколов, генеральный директор ЦЭМ" width="960" height="1280" loading="lazy" decoding="async">
+              <figcaption class="about-mission__caption"><span class="about-mission__name">Андрей Соколов</span><span class="about-mission__role">Генеральный директор ЦЭМ</span></figcaption>
+            </figure>
+            <div class="about-mission__card">
+              <p class="about-mission__label" id="about-mission-title">Наша миссия</p>
+              <div class="about-mission__body">
+                <p class="about-mission__lead">Стать для вашей семьи главным медицинским помощником на&nbsp;всю жизнь</p>
+                <p class="about-mission__text">Под одной крышей&nbsp;— экспертиза ведущих специалистов: от&nbsp;своевременной диагностики до&nbsp;возвращения к&nbsp;активной жизни.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 03. Команда экспертов -->
+          <section data-block="about-experts" class="about-block about-experts" aria-labelledby="about-experts-title">
+            <div class="about-experts__head">
+              <div>
+                <h2 class="about-h2" id="about-experts-title">Команда экспертов разработает для&nbsp;вас <span class="about-gradient-text">план лечения и&nbsp;профилактики</span></h2>
+              </div>
+              <p class="about-experts__intro">В&nbsp;команду Центров компетенций ЦЭМ входят лучшие специалисты во&nbsp;всех областях медицины. Их&nbsp;задача&nbsp;— помочь вам, с&nbsp;какой бы&nbsp;серьёзной и&nbsp;сложной проблемой со&nbsp;здоровьем вы&nbsp;ни&nbsp;столкнулись. В&nbsp;ЦЭМ вы&nbsp;найдёте это решение.</p>
+            </div>
+            <div class="about-experts__body">
+              <div class="about-experts__visual">
+                <!-- Эмоциональный визуал: временно фото из подкаста центра — заменить на снимок для страницы -->
+                <figure class="about-media about-experts__media">
+                  <img class="about-media__img" src="/upload/iblock/8ee/mefvo9h76i23d3291rdug06n0c8iw9bs.webp" alt="Врач ЦЭМ с пациенткой" width="640" height="488" loading="lazy" decoding="async">
+                </figure>
+                <div class="about-chip about-chip--a">
+                  <span class="about-chip__num about-gradient-text">12</span>
+                  <span class="about-chip__text">центров компетенций<small>все области медицины под одной крышей</small></span>
+                </div>
+                <div class="about-chip about-chip--b"><span class="about-chip__dot" aria-hidden="true"></span><span class="about-chip__text">Все специалисты в&nbsp;одном здании</span></div>
+              </div>
+              <div class="about-experts__aside">
+                <!-- Шаги — подписи согласовать с клиникой -->
+                <ol class="about-steps">
+                  <li class="about-step"><span class="about-step__title">Диагностика</span><span class="about-step__text">Обследования и&nbsp;анализы в&nbsp;одном здании</span></li>
+                  <li class="about-step"><span class="about-step__title">Консилиум экспертов</span><span class="about-step__text">Врачи разных профилей разбирают ваш случай вместе</span></li>
+                  <li class="about-step"><span class="about-step__title">План лечения</span><span class="about-step__text">Понятный маршрут: что, где и&nbsp;когда</span></li>
+                  <li class="about-step"><span class="about-step__title">Профилактика</span><span class="about-step__text">Наблюдение, чтобы не&nbsp;возвращаться к&nbsp;проблеме</span></li>
+                </ol>
+                <a class="btn btn--primary btn--lg about-experts__cta" href="/centers/">Выбрать центр компетенций</a>
+              </div>
+            </div>
+          </section>
+
+          <!-- 04. Факты и цифры. Значения с «XX» — уточнить у клиники -->
+          <section data-block="about-facts" class="about-block about-facts" aria-labelledby="about-facts-title">
+            <div class="about-facts__head">
+              <div>
+                <h2 class="about-h2" id="about-facts-title">Факты и&nbsp;цифры ЦЭМ</h2>
+              </div>
+              <p class="about-facts__note">Один из&nbsp;крупнейших частных медицинских центров Санкт-Петербурга.</p>
+            </div>
+            <ul class="about-bento">
+              <li class="about-tile about-tile--area">
+                <img class="about-tile__bg" src="/local/templates/cem/v12/assets/video/tour-poster.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
+                <span class="about-tile__tag">5 этажей · 12 клиник</span>
+                <span><span class="about-tile__value">8160&nbsp;м<sup>2</sup></span><span class="about-tile__label">общая площадь центра</span></span>
+              </li>
+              <li class="about-tile about-tile--clinics"><span class="about-tile__value">12</span><span class="about-tile__label">клиник-резидентов</span></li>
+              <li class="about-tile about-tile--directions"><span class="about-tile__value">23</span><span class="about-tile__label">направления для&nbsp;взрослых и&nbsp;детей</span></li>
+              <li class="about-tile about-tile--patients"><span class="about-tile__value">XX&nbsp;000+</span><span class="about-tile__label">пациентов в&nbsp;год</span></li>
+              <li class="about-tile about-tile--year"><span class="about-tile__value">20XX</span><span class="about-tile__label">год основания</span></li>
+            </ul>
+          </section>
+
+          <!-- 05. Команда ЦЭМ: только сотрудники центра. Фото 480×640 (3:4), кадр выровнен: глаза на 33 % высоты, одинаковый масштаб головы -->
+          <section data-block="about-team" class="about-block about-team" aria-labelledby="about-team-title" data-carousel>
+            <div class="about-team__head">
+              <div>
+                <h2 class="about-h2" id="about-team-title">Команда ЦЭМ</h2>
+              </div>
+              <div class="slider-nav">
+                <button class="nav-btn" type="button" data-carousel-prev aria-label="Назад"><svg class="nav-btn__icon" aria-hidden="true" focusable="false"><use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-chevron-left"></use></svg></button>
+                <button class="nav-btn" type="button" data-carousel-next aria-label="Вперёд"><svg class="nav-btn__icon" aria-hidden="true" focusable="false"><use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-chevron-right"></use></svg></button>
+              </div>
+            </div>
+            <ul class="about-team__list track" data-carousel-track>
+              <li class="about-person">
+                <div class="about-media about-person__photo"><img class="about-media__img" src="https://images.unsplash.com/photo-1585846416120-3a7354ed7d39?rect=672,586,2397,3196&amp;w=960&amp;h=1280&amp;fit=crop&amp;q=75&amp;auto=format" alt="Имя Фамилия, генеральный директор" width="960" height="1280" loading="lazy" decoding="async"></div>
+                <p class="about-person__name">Имя Фамилия</p>
+                <p class="about-person__role">Генеральный директор</p>
+                <p class="about-person__text">Отвечает за&nbsp;развитие центра и&nbsp;качество сервиса для&nbsp;пациентов.</p>
+              </li>
+              <li class="about-person">
+                <div class="about-media about-person__photo"><img class="about-media__img" src="https://images.unsplash.com/photo-1637589267610-6c66fc2a086b?rect=1804,162,1789,2386&amp;w=960&amp;h=1280&amp;fit=crop&amp;q=75&amp;auto=format" alt="Имя Фамилия, медицинский директор" width="960" height="1280" loading="lazy" decoding="async"></div>
+                <p class="about-person__name">Имя Фамилия</p>
+                <p class="about-person__role">Медицинский директор</p>
+                <p class="about-person__text">Координирует работу центров компетенций и&nbsp;консилиумы.</p>
+              </li>
+              <li class="about-person">
+                <div class="about-media about-person__photo"><img class="about-media__img" src="https://images.unsplash.com/photo-1604904612715-47bf9d9bc670?rect=369,449,3680,4907&amp;w=960&amp;h=1280&amp;fit=crop&amp;q=75&amp;auto=format" alt="Имя Фамилия, служба качества" width="960" height="1280" loading="lazy" decoding="async"></div>
+                <p class="about-person__name">Имя Фамилия</p>
+                <p class="about-person__role">Служба качества</p>
+                <p class="about-person__text">Следит за&nbsp;стандартами лечения и&nbsp;обратной связью пациентов.</p>
+              </li>
+              <li class="about-person">
+                <div class="about-media about-person__photo"><img class="about-media__img" src="https://images.unsplash.com/photo-1767175620484-1ed37931a0d1?rect=2094,49,2062,2750&amp;w=960&amp;h=1280&amp;fit=crop&amp;q=75&amp;auto=format" alt="Имя Фамилия, клиентский сервис" width="960" height="1280" loading="lazy" decoding="async"></div>
+                <p class="about-person__name">Имя Фамилия</p>
+                <p class="about-person__role">Клиентский сервис</p>
+                <p class="about-person__text">Помогает с&nbsp;записью, маршрутом и&nbsp;навигацией по&nbsp;центру.</p>
+              </li>
+            </ul>
+            <div class="dots" data-carousel-dots aria-hidden="true"></div>
+          </section>
+
+        </div>
+
+<!-- ================= /контент страницы ================= -->
+        <section data-block="contacts" class="contacts" id="contacts" aria-labelledby="contacts-title">
+          <div class="contacts__info">
+            <div class="section-head contacts__head">
+              <h2 class="title-xl" id="contacts-title">Контакты<span class="only-desktop"> центра</span></h2><a class="more-link more-link--lg only-desktop" href="/contacts/"><span class="ul">/ Все контакты</span></a>
+            </div>
+            <dl class="contacts__list">
+              <div class="contact-item">
+                <dt class="contact-item__label">Горячая линия</dt>
+                <dd class="contact-item__value"><a href="tel:88008765643">8&nbsp;800&nbsp;876&nbsp;56&nbsp;43</a></dd>
+              </div>
+              <div class="contact-item">
+                <dt class="contact-item__label">Телефон для связи</dt>
+                <dd class="contact-item__value"><a href="tel:+79548765643">+7&nbsp;954&nbsp;876&nbsp;56&nbsp;43</a></dd>
+              </div>
+              <div class="contact-item">
+                <dt class="contact-item__label">E-mail</dt>
+                <dd class="contact-item__value"><a href="mailto:hello@cem.ru">hello@cem.ru</a></dd>
+              </div>
+              <div class="contact-item">
+                <dt class="contact-item__label">Адрес</dt>
+                <dd class="contact-item__value"><span class="nowrap">Санкт-Петербург</span><br>Светлановский проспект,
+                  83</dd>
+              </div>
+              <div class="contact-item">
+                <dt class="contact-item__label">Адрес офиса</dt>
+                <dd class="contact-item__value"><span class="nowrap">Санкт-Петербург</span><br>Светлановский проспект,
+                  83</dd>
+              </div>
+            </dl>
+            <a class="btn btn--primary btn--sm contacts__all only-mobile" href="/contacts/">Все контакты</a>
+          </div>
+          <form class="form feedback" data-form="" novalidate="" action="/api/request/" method="post" aria-labelledby="feedback-title"><input type="hidden" name="sessid" value=""><!-- sessid подставляет Bitrix -->
+            <div class="visually-hidden" aria-hidden="true" inert=""><label for="fb-hp">Оставьте это поле
+                пустым</label><input id="fb-hp" name="cem_hp" type="text" tabindex="-1" autocomplete="off"></div>
+            <h3 class="title-md feedback__title" id="feedback-title">Форма обратной связи</h3>
+            <div class="field field--light"><input class="field__control" id="fb-name" name="name" type="text" autocomplete="name" required="" placeholder=" " aria-describedby="fb-name-error" maxlength="100"><label class="field__label" for="fb-name">Ваше имя<span class="field__req">*</span></label>
+              <p class="field__error" id="fb-name-error" hidden=""></p>
+            </div>
+            <div class="field field--light"><input class="field__control" id="fb-phone" name="phone" type="tel" autocomplete="tel" required="" inputmode="tel" data-phone-mask="" placeholder=" " aria-describedby="fb-phone-error"><label class="field__label" for="fb-phone">Телефон<span class="field__req">*</span></label>
+              <p class="field__error" id="fb-phone-error" hidden=""></p>
+            </div>
+            <div class="field field--light feedback__wide"><input class="field__control" id="fb-email" name="email" type="email" autocomplete="email" required="" placeholder=" " aria-describedby="fb-email-error" maxlength="254"><label class="field__label" for="fb-email">Email<span class="field__req">*</span></label>
+              <p class="field__error" id="fb-email-error" hidden=""></p>
+            </div>
+            <div class="field field--light feedback__wide field--textarea"><textarea class="field__control" id="fb-message" name="message" rows="4" placeholder=" " aria-describedby="fb-message-error" maxlength="2000"></textarea><label class="field__label" for="fb-message">Вопрос или предложение</label>
+              <p class="field__error" id="fb-message-error" hidden=""></p>
+            </div>
+            <button class="btn btn--primary btn--lg feedback__submit" type="submit" data-loading-text="Отправляем…">Отправить сообщение</button>
+            <div class="form-consents feedback__consent" role="group" aria-label="Обязательные соглашения"><div class="checkbox"><input class="checkbox__input" id="fb-consent-privacy" name="privacy_consent" type="checkbox" value="Y" required="" aria-describedby="fb-consent-privacy-error"><label class="checkbox__label" for="fb-consent-privacy"><span class="checkbox__box"><img class="checkbox__check" src="/local/templates/cem/assets/internal/consent-checked.svg?v=20261120" alt="" aria-hidden="true"></span><span class="checkbox__text">Я принимаю <a class="checkbox__link ul" href="/local/templates/cem/assets/documents/privacy-policy.pdf" target="_blank" rel="noopener">Политику конфиденциальности</a></span></label><p class="field__error" id="fb-consent-privacy-error" hidden=""></p></div><div class="checkbox"><input class="checkbox__input" id="fb-consent" name="consent" type="checkbox" value="Y" required="" aria-describedby="fb-consent-error"><label class="checkbox__label" for="fb-consent"><span class="checkbox__box"><img class="checkbox__check" src="/local/templates/cem/assets/internal/consent-checked.svg?v=20261120" alt="" aria-hidden="true"></span><span class="checkbox__text">Я принимаю <a class="checkbox__link ul" href="/local/templates/cem/assets/documents/personal-data-processing.pdf" target="_blank" rel="noopener">Правила обработки персональных данных</a></span></label><p class="field__error" id="fb-consent-error" hidden=""></p></div></div>
+            <p class="form__error" data-form-error="" role="alert" hidden=""></p>
+          </form>
+        </section><section data-block="map" class="map" aria-label="Центр на карте">
+          <iframe class="map__frame" title="Яндекс Карты: Санкт-Петербург, Светлановский проспект, 83" src="https://yandex.ru/map-widget/v1/?ll=30.386503%2C60.026064&amp;pt=30.386503%2C60.026064%2Cpm2blm&amp;z=16&amp;lang=ru_RU" width="1338" height="358" loading="lazy" allowfullscreen=""></iframe>
+        </section></main><footer data-block="footer" class="footer">
+        <h2 class="title-xl footer__title">Центр экспертной медицины</h2>
+        <nav class="footer__nav" aria-label="Информация для пациентов">
+          <div class="footer__col footer__col--patients">
+            <h3 class="footer__head">Пациентам</h3>
+            <ul class="footer__links">
+              <li><a class="footer__link" href="/centers/">Центры компетенций</a></li>
+              <li><a class="footer__link" href="/directions/">Направления</a></li>
+              <li><a class="footer__link" href="/documents/">Дистанционные услуги</a></li>
+            </ul>
+          </div>
+          <div class="footer__col footer__col--info">
+            <h3 class="footer__head">Информация</h3>
+            <ul class="footer__links">
+              <li><a class="footer__link" href="/documents/">Юридическая информация</a></li>
+              <li><a class="footer__link" href="#contacts">Контакты</a></li>
+              <li><a class="footer__link" href="/privacy/">Политика конфиденциальности</a></li>
+            </ul>
+          </div>
+          <div class="footer__col footer__col--feedback">
+            <h3 class="footer__head">Обратная связь с пациентами</h3>
+            <ul class="footer__links">
+              <li><a class="footer__link" href="/documents/">Отзывы и предложения</a></li>
+              <li><a class="footer__link" href="/documents/">Обращение<br>к генеральному директору</a></li>
+            </ul>
+          </div>
+        </nav>
+        <a class="footer__logo" href="#top" aria-label="Центр экспертной медицины — наверх">
+          <picture>
+            <source media="(min-width: 1100px)" srcset="/local/templates/cem/v12/assets/images/footer/logo-desktop.svg" width="222" height="104">
+            <img src="/local/templates/cem/v12/assets/images/footer/logo-mobile.svg" width="141" height="66" alt="" loading="lazy">
+          </picture>
+        </a>
+        <a class="to-top footer__top" href="#top">
+          <picture class="to-top__circle">
+            <source media="(min-width: 1100px)" srcset="/local/templates/cem/v12/assets/images/footer/up-desktop.svg">
+            <img src="/local/templates/cem/v12/assets/images/footer/up-mobile.svg" width="32" height="32" alt="" loading="lazy">
+          </picture>
+          Наверх
+        </a>
+        <p class="footer__disclaimer">Имеются противопоказания. Необходима консультация специалиста.</p>
+      </footer></div></div><nav data-block="tab-bar" class="tab-bar" aria-label="Быстрые действия">
+    <ul class="tab-bar__list">
+      <li><button class="tab-bar__item tab-bar__item--search" type="button" data-sheet-open="search-sheet"><span class="tab-bar__icon"><svg class="tab-bar__svg" aria-hidden="true" focusable="false">
+              <use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-search"></use>
+            </svg></span>Поиск</button></li>
+      <li><a class="tab-bar__item tab-bar__item--centers" href="/centers/"><span class="tab-bar__icon"><svg class="tab-bar__svg" aria-hidden="true" focusable="false">
+              <use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-building"></use>
+            </svg></span>Центры</a></li>
+      <li><button class="tab-bar__item tab-bar__item--primary" type="button" data-sheet-open="booking-sheet" aria-label="Записаться на приём"><span class="tab-bar__icon"><svg class="tab-bar__svg" aria-hidden="true" focusable="false">
+              <use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-write"></use>
+            </svg></span></button></li>
+      <li><a class="tab-bar__item tab-bar__item--opinion" href="/search/?q=%D0%9C%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5"><span class="tab-bar__icon"><svg class="tab-bar__svg" aria-hidden="true" focusable="false">
+              <use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-opinion"></use>
+            </svg></span>Мнение</a></li>
+      <li><a class="tab-bar__item tab-bar__item--media" href="/search/?q=%D0%9C%D0%B5%D0%B4%D0%B8%D0%B0"><span class="tab-bar__icon"><svg class="tab-bar__svg" aria-hidden="true" focusable="false">
+              <use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-megaphone"></use>
+            </svg></span>Медиа</a></li>
+    </ul>
+  </nav><dialog data-block="sheet-menu" class="sheet" id="menu-sheet" aria-labelledby="menu-title">
+    <div class="sheet__inner">
+      <h2 class="sheet__title" id="menu-title">Меню центра</h2>
+      <nav aria-label="Меню центра">
+        <ul class="menu">
+          <li><button class="menu__link" type="button" data-disclosure="" aria-expanded="false" aria-controls="menu-sub-0">О центре<svg class="menu__chevron" aria-hidden="true" focusable="false">
+                <use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-chevron-down"></use>
+              </svg></button>
+            <ul class="menu__sub" id="menu-sub-0" hidden="">
+              <li><a class="menu__sublink" href="/about/" aria-current="page">История центра</a></li>
+              <li><a class="menu__sublink" href="/feedback/">Написать руководству</a></li>
+              <li><a class="menu__sublink" href="/doctors/">Команда</a></li>
+              <li><a class="menu__sublink" href="/partners/">Клиники-партнёры</a></li>
+            </ul>
+          </li>
+          <li><button class="menu__link" type="button" data-disclosure="" aria-expanded="false" aria-controls="menu-sub-1">Сервисы<svg class="menu__chevron" aria-hidden="true" focusable="false">
+                <use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-chevron-down"></use>
+              </svg></button>
+            <ul class="menu__sub" id="menu-sub-1" hidden="">
+              <li><a class="menu__sublink" href="/services/">Аптека «Медис»</a></li>
+              <li><a class="menu__sublink" href="/services/">Салон оптики</a></li>
+              <li><a class="menu__sublink" href="/personal/">Личный кабинет</a></li>
+            </ul>
+          </li>
+          <li><button class="menu__link" type="button" data-disclosure="" aria-expanded="false" aria-controls="menu-sub-2">Направления<svg class="menu__chevron" aria-hidden="true" focusable="false">
+                <use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-chevron-down"></use>
+              </svg></button>
+            <ul class="menu__sub" id="menu-sub-2" hidden="">
+              <li><a class="menu__sublink" href="/directions/">Взрослым</a></li>
+              <li><a class="menu__sublink" href="/directions/?audience=children">Детям</a></li>
+              <li><a class="menu__sublink" href="/diagnostics/">Диагностика</a></li>
+              <li><a class="menu__sublink" href="/analyses/">Анализы</a></li>
+              <li><a class="menu__sublink" href="/operations/">Операции</a></li>
+            </ul>
+          </li>
+          <li><button class="menu__link" type="button" data-disclosure="" aria-expanded="false" aria-controls="menu-sub-3">Центры компетенций<svg class="menu__chevron" aria-hidden="true" focusable="false">
+                <use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-chevron-down"></use>
+              </svg></button>
+            <ul class="menu__sub" id="menu-sub-3" hidden="">
+              <li><a class="menu__sublink" href="/search/?q=%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%BF%D1%80%D0%BE%D1%84%D0%B8%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%86%D0%B5%D0%BD%D1%82%D1%80">Многопрофильный центр</a></li>
+              <li><a class="menu__sublink" href="/search/?q=%D0%9E%D1%84%D1%82%D0%B0%D0%BB%D1%8C%D0%BC%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D1%86%D0%B5%D0%BD%D1%82%D1%80">Офтальмологический центр</a></li>
+              <li><a class="menu__sublink" href="/search/?q=%D0%A6%D0%B5%D0%BD%D1%82%D1%80%20%D0%B3%D0%B8%D0%BD%D0%B5%D0%BA%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D0%B8">Центр гинекологии</a></li>
+              <li><a class="menu__sublink" href="/search/?q=%D0%A1%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D1%86%D0%B5%D0%BD%D1%82%D1%80">Стоматологический центр</a></li>
+              <li><a class="menu__sublink" href="/search/?q=%D0%A5%D0%B8%D1%80%D1%83%D1%80%D0%B3%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D1%86%D0%B5%D0%BD%D1%82%D1%80">Хирургический центр</a></li>
+              <li><a class="menu__sublink" href="/search/?q=%D0%9A%D0%BE%D1%81%D0%BC%D0%B5%D1%82%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F">Косметология</a></li>
+            </ul>
+          </li>
+          <li><a class="menu__link" href="/search/?q=%D0%92%D1%82%D0%BE%D1%80%D0%BE%D0%B5%20%D0%BC%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5">Второе мнение</a></li>
+          <li><a class="menu__link" href="/podcasts/">Подкасты</a></li>
+        </ul>
+      </nav>
+      <ul class="menu__tags">
+        <li><a class="hashtag hashtag--lg" href="/search/?q=%23%D1%80%D0%B5%D0%BF%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%86%D0%B8%D1%8F">#репродукция</a></li>
+        <li><a class="hashtag hashtag--lg" href="/search/?q=%23%D1%81%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F">#стоматология</a></li>
+        <li><a class="hashtag hashtag--lg" href="/search/?q=%23%D0%B0%D1%82%D0%BB%D0%B0%D1%81_%D0%B7%D0%B4%D0%BE%D1%80%D0%BE%D0%B2%D1%8C%D1%8F">#атлас_здоровья</a></li>
+      </ul>
+      <div class="quick-actions">
+        <a class="quick-actions__item" href="tel:88009876754"><span class="quick-actions__icon"><svg class="icon" aria-hidden="true" focusable="false">
+              <use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-phone"></use>
+            </svg></span><span><span class="quick-actions__main">8&nbsp;800&nbsp;987&nbsp;67&nbsp;54</span><span class="quick-actions__sub"><span class="ul">Заказать звонок</span></span></span></a>
+        <button class="quick-actions__item" type="button" data-sheet-open="booking-sheet"><span class="quick-actions__icon"><svg class="icon" aria-hidden="true" focusable="false">
+              <use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-pen"></use>
+            </svg></span><span><span class="quick-actions__main">Записаться</span><span class="quick-actions__sub"><span class="ul">На приём в ЦЭМ</span></span></span></button>
+      </div>
+    </div>
+  </dialog><dialog data-block="sheet-search" class="sheet sheet--search" id="search-sheet" aria-labelledby="search-title">
+    <div class="sheet__inner">
+      <h2 class="sheet__title" id="search-title">Поиск по сайту</h2>
+      <form class="site-search" role="search" action="/search/" method="get">
+        <label class="visually-hidden" for="site-search-input">Что ищем</label>
+        <img class="site-search__leading" src="/local/templates/cem/v12/assets/images/search-panel.svg" alt="" width="32" height="32">
+        <input class="site-search__input" id="site-search-input" type="search" name="q" placeholder="Язва" autocomplete="off">
+        <button class="site-search__btn" type="submit" aria-label="Найти"><svg class="icon" aria-hidden="true" focusable="false">
+            <use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-search"></use>
+          </svg></button>
+        <button class="btn btn--primary site-search__submit" type="submit">Найти</button>
+      </form>
+      <div class="quick-actions">
+        <a class="quick-actions__item" href="tel:88009876754"><span class="quick-actions__icon"><svg class="icon" aria-hidden="true" focusable="false">
+              <use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-phone"></use>
+            </svg></span><span><span class="quick-actions__main">8&nbsp;800&nbsp;987&nbsp;67&nbsp;54</span><span class="quick-actions__sub"><span class="ul">Заказать звонок</span></span></span></a>
+        <button class="quick-actions__item" type="button" data-sheet-open="booking-sheet"><span class="quick-actions__icon"><svg class="icon" aria-hidden="true" focusable="false">
+              <use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-pen"></use>
+            </svg></span><span><span class="quick-actions__main">Записаться</span><span class="quick-actions__sub"><span class="ul">На приём в ЦЭМ</span></span></span></button>
+      </div>
+    </div>
+    <button class="sheet__close" type="button" data-sheet-close="" aria-label="Закрыть поиск"><svg class="icon" aria-hidden="true" focusable="false">
+        <use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-close"></use>
+      </svg></button>
+  </dialog><dialog data-block="sheet-booking" class="sheet sheet--form" id="booking-sheet" aria-labelledby="booking-sheet-title">
+    <div class="sheet__inner">
+      <h2 class="sheet__title" id="booking-sheet-title">Запись на&nbsp;приём</h2>
+      <form class="form booking-form" data-form="" novalidate="" action="/api/request/" method="post"><input type="hidden" name="sessid" value="">
+        <div class="visually-hidden" aria-hidden="true" inert=""><label for="bs-hp">Оставьте это поле пустым</label><input id="bs-hp" name="cem_hp" type="text" tabindex="-1" autocomplete="off"></div>
+        <div class="field "><input class="field__control" id="bs-name" name="name" type="text" autocomplete="name" required="" placeholder=" " aria-describedby="bs-name-error" maxlength="100"><label class="field__label" for="bs-name">Ваше имя*</label>
+          <p class="field__error" id="bs-name-error" hidden=""></p>
+        </div>
+        <div class="field "><input class="field__control" id="bs-phone" name="phone" type="tel" autocomplete="tel" required="" inputmode="tel" data-phone-mask="" placeholder=" " aria-describedby="bs-phone-error"><label class="field__label" for="bs-phone">Телефон*</label>
+          <p class="field__error" id="bs-phone-error" hidden=""></p>
+        </div>
+        <div class="field "><input class="field__control" id="bs-email" name="email" type="email" autocomplete="email" required="" placeholder=" " aria-describedby="bs-email-error" maxlength="254"><label class="field__label" for="bs-email">Email*</label>
+          <p class="field__error" id="bs-email-error" hidden=""></p>
+        </div>
+        <div class="select" data-select=""><label class="visually-hidden" for="bs-direction">Направление</label><select class="select__control" id="bs-direction" name="direction">
+            <option value="">Выберите направление</option>
+            <option>Акушерство и гинекология</option>
+            <option>Аллергология</option>
+            <option>Гастроэнтерология</option>
+            <option>Генетика</option>
+            <option>Дерматология</option>
+            <option>Терапия</option>
+            <option>Флебология</option>
+            <option>Кардиология</option>
+            <option>Логопедия</option>
+            <option>Маммология</option>
+            <option>Неврология</option>
+            <option>Нейропсихология</option>
+            <option>Травматология</option>
+            <option>Хирургия</option>
+            <option>Офтальмология</option>
+            <option>Педиатрия</option>
+            <option>Проктология</option>
+            <option>Психология</option>
+            <option>Психотерапия</option>
+            <option>Урология</option>
+          </select><svg class="select__chevron" aria-hidden="true" focusable="false">
+            <use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-chevron-down"></use>
+          </svg></div>
+        <div class="field "><input class="field__control" id="bs-comment" name="comment" type="text" placeholder=" " aria-describedby="bs-comment-error" maxlength="500"><label class="field__label" for="bs-comment">Комментарий</label>
+          <p class="field__error" id="bs-comment-error" hidden=""></p>
+        </div>
+        <div class="form-consents " role="group" aria-label="Обязательные соглашения"><div class="checkbox"><input class="checkbox__input" id="bs-consent-privacy" name="privacy_consent" type="checkbox" value="Y" required="" aria-describedby="bs-consent-privacy-error"><label class="checkbox__label" for="bs-consent-privacy"><span class="checkbox__box"><img class="checkbox__check" src="/local/templates/cem/assets/internal/consent-checked.svg?v=20261120" alt="" aria-hidden="true"></span><span class="checkbox__text">Я принимаю <a class="checkbox__link ul" href="/local/templates/cem/assets/documents/privacy-policy.pdf" target="_blank" rel="noopener">Политику конфиденциальности</a></span></label><p class="field__error" id="bs-consent-privacy-error" hidden=""></p></div><div class="checkbox"><input class="checkbox__input" id="bs-consent" name="consent" type="checkbox" value="Y" required="" aria-describedby="bs-consent-error"><label class="checkbox__label" for="bs-consent"><span class="checkbox__box"><img class="checkbox__check" src="/local/templates/cem/assets/internal/consent-checked.svg?v=20261120" alt="" aria-hidden="true"></span><span class="checkbox__text">Я принимаю <a class="checkbox__link ul" href="/local/templates/cem/assets/documents/personal-data-processing.pdf" target="_blank" rel="noopener">Правила обработки персональных данных</a></span></label><p class="field__error" id="bs-consent-error" hidden=""></p></div></div>
+        <button class="btn btn--primary btn--form" type="submit" data-loading-text="Отправляем…">Записаться
+          на&nbsp;приём</button>
+        <p class="form__error" data-form-error="" role="alert" hidden=""></p>
+      </form>
+    </div>
+    <button class="sheet__close" type="button" data-sheet-close="" aria-label="Закрыть запись"><svg class="icon" aria-hidden="true" focusable="false">
+        <use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-close"></use>
+      </svg></button>
+  </dialog><dialog data-block="sheet-callback" class="sheet sheet--form" id="callback-sheet" aria-labelledby="callback-title">
+    <div class="sheet__inner">
+      <h2 class="sheet__title" id="callback-title">Заказать звонок</h2>
+      <form class="form booking-form" data-form="" novalidate="" action="/api/request/" method="post"><input type="hidden" name="sessid" value="">
+        <div class="visually-hidden" aria-hidden="true" inert=""><label for="cb-hp">Оставьте это поле пустым</label><input id="cb-hp" name="cem_hp" type="text" tabindex="-1" autocomplete="off"></div>
+        <div class="field "><input class="field__control" id="cb-name" name="name" type="text" autocomplete="name" required="" placeholder=" " aria-describedby="cb-name-error" maxlength="100"><label class="field__label" for="cb-name">Ваше имя*</label>
+          <p class="field__error" id="cb-name-error" hidden=""></p>
+        </div>
+        <div class="field "><input class="field__control" id="cb-phone" name="phone" type="tel" autocomplete="tel" required="" inputmode="tel" data-phone-mask="" placeholder=" " aria-describedby="cb-phone-error"><label class="field__label" for="cb-phone">Телефон*</label>
+          <p class="field__error" id="cb-phone-error" hidden=""></p>
+        </div>
+        <div class="form-consents " role="group" aria-label="Обязательные соглашения"><div class="checkbox"><input class="checkbox__input" id="cb-consent-privacy" name="privacy_consent" type="checkbox" value="Y" required="" aria-describedby="cb-consent-privacy-error"><label class="checkbox__label" for="cb-consent-privacy"><span class="checkbox__box"><img class="checkbox__check" src="/local/templates/cem/assets/internal/consent-checked.svg?v=20261120" alt="" aria-hidden="true"></span><span class="checkbox__text">Я принимаю <a class="checkbox__link ul" href="/local/templates/cem/assets/documents/privacy-policy.pdf" target="_blank" rel="noopener">Политику конфиденциальности</a></span></label><p class="field__error" id="cb-consent-privacy-error" hidden=""></p></div><div class="checkbox"><input class="checkbox__input" id="cb-consent" name="consent" type="checkbox" value="Y" required="" aria-describedby="cb-consent-error"><label class="checkbox__label" for="cb-consent"><span class="checkbox__box"><img class="checkbox__check" src="/local/templates/cem/assets/internal/consent-checked.svg?v=20261120" alt="" aria-hidden="true"></span><span class="checkbox__text">Я принимаю <a class="checkbox__link ul" href="/local/templates/cem/assets/documents/personal-data-processing.pdf" target="_blank" rel="noopener">Правила обработки персональных данных</a></span></label><p class="field__error" id="cb-consent-error" hidden=""></p></div></div>
+        <button class="btn btn--primary btn--form" type="submit" data-loading-text="Отправляем…">Перезвоните
+          мне</button>
+        <p class="form__error" data-form-error="" role="alert" hidden=""></p>
+      </form>
+    </div>
+    <button class="sheet__close" type="button" data-sheet-close="" aria-label="Закрыть"><svg class="icon" aria-hidden="true" focusable="false">
+        <use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-close"></use>
+      </svg></button>
+  </dialog><dialog data-block="video-modal" class="video-modal" id="video-modal" aria-labelledby="video-modal-title">
+    <h2 class="visually-hidden" id="video-modal-title">Видео о центре</h2>
+    <div class="video-modal__frame">
+      <!-- Сейчас — обзорный ролик с главной. Заменить на видео «Почему ЦЭМ» со специалистами -->
+      <video class="video-modal__video" controls="" playsinline="" preload="none" data-poster="/local/templates/cem/v12/assets/video/tour-poster.webp" width="1280" height="720">
+        <source src="/local/templates/cem/v12/assets/video/tour-720.webm" type="video/webm">
+        <source src="/local/templates/cem/v12/assets/video/tour-720.mp4" type="video/mp4">
+        Ваш браузер не показывает видео. <a href="/local/templates/cem/v12/assets/video/tour-720.mp4">Скачать ролик (MP4)</a>.
+      </video>
+    </div>
+    <button class="video-modal__close" type="button" data-video-close="" aria-label="Закрыть видео"><svg class="icon" aria-hidden="true" focusable="false">
+        <use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-close"></use>
+      </svg></button>
+  </dialog><template id="form-success">
+    <div class="form-success" tabindex="-1" role="status"><span class="form-success__icon"><svg class="form-success__check" aria-hidden="true" focusable="false">
+          <use href="/local/templates/cem/v12/style/icons/sprites/ui.svg#i-check"></use>
+        </svg></span>
+      <p class="form-success__title">Заявка отправлена</p>
+      <p class="form-success__text">Спасибо! Администратор перезвонит в&nbsp;течение 15&nbsp;минут в&nbsp;рабочее время.</p><button class="btn btn--soft form-success__again" type="button" data-form-again="">Отправить ещё одну</button>
+    </div>
+  </template>
+
+
+<script src="/local/templates/cem/v12/js/pages/about-map.js?v=20261123-2" defer></script>
+</body></html>
