@@ -50,7 +50,8 @@
 
 .cl-hero__title {
   margin-top: auto;
-  font-size: clamp(2.875rem, 13.8vw, 4.5rem);
+  font-size: 2rem;
+  font-size: clamp(1.875rem, 12.4cqi, 4.5rem);
   font-weight: 600;
   letter-spacing: -0.05em;
   line-height: 1.04;
@@ -134,7 +135,6 @@
   width: 28px;
   height: 35px;
   flex: none;
-  color: #e48a5c;
 }
 
 .cl-floor__text {
@@ -183,10 +183,6 @@
     padding: 22px 18px 34px clamp(22px, 2.71vw, 39px);
   }
 
-  .cl-hero__title {
-    font-size: clamp(3.125rem, 6.5vw, 4.625rem);
-  }
-
   .cl-hero__media {
     min-height: 406px;
   }
@@ -205,12 +201,6 @@
 
   .cl-hero__btn {
     font-size: 1.1875rem;
-  }
-}
-
-@media (min-width: 1100px) {
-  .cl-hero__title {
-    font-size: clamp(3.25rem, 4.95vw, 4.625rem);
   }
 }
 
