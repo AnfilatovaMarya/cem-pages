@@ -33,149 +33,72 @@
 /* ---------- Первый экран ---------- */
 .cl-hero {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .cl-hero__info {
-  padding: 20px var(--gutter) 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 18px var(--gutter) 26px;
 }
 
 .cl-hero .page-breadcrumbs {
-  margin-bottom: 18px;
-}
-
-.cl-floor {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 20px;
-  margin-top: 28px;
-}
-
-.cl-floor__place {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 700;
-  font-size: 1.125rem;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-}
-
-.cl-floor__icon {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: var(--c-brand);
-  color: var(--c-white);
-}
-
-.cl-floor__icon svg {
-  width: 28px;
-  height: 28px;
-}
-
-.cl-floor__more {
-  min-height: 46px;
-  padding: 0 16px;
-  border: 1px solid var(--c-brand);
-  color: var(--c-brand-dark);
-  font-size: 1rem;
-  transition: background-color var(--t-fast), border-color var(--t-fast), transform var(--t-fast);
-}
-
-@media (hover: hover) {
-  .cl-floor__more:hover {
-    background-color: var(--c-bg-soft);
-    border-color: var(--c-brand-dark);
-  }
-}
-
-@media (max-width: 459px), (min-width: 1100px) and (max-width: 1279px) {
-  .cl-floor {
-    gap: 12px;
-  }
-
-  .cl-floor__place {
-    gap: 8px;
-    font-size: 1rem;
-  }
-
-  .cl-floor__icon {
-    width: 36px;
-    height: 36px;
-  }
-
-  .cl-floor__icon svg {
-    width: 24px;
-    height: 24px;
-  }
-
-  .cl-floor__more {
-    padding: 0 10px;
-    font-size: 0.875rem;
-  }
-
-  .cl-floor__more svg {
-    display: none;
-  }
-}
-
-@media (max-width: 359px) {
-  .cl-floor {
-    gap: 8px;
-  }
-
-  .cl-floor__place {
-    gap: 5px;
-    font-size: 0.875rem;
-  }
-
-  .cl-floor__more {
-    padding: 0 5px;
-    font-size: 0.8125rem;
-  }
+  margin-bottom: 26px;
 }
 
 .cl-hero__title {
-  margin-top: 26px;
+  margin-top: auto;
+  font-size: clamp(2.875rem, 13.8vw, 4.5rem);
   font-weight: 600;
-  font-size: clamp(2rem, 1.5rem + 1.6vw, 2.625rem);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.05em;
+  line-height: 1.04;
+}
+
+.cl-hero__sign {
+  display: inline-block;
+  width: 1.48em;
+  height: .74em;
+  vertical-align: baseline;
+  margin-left: 0.28em;
 }
 
 .cl-hero__lead {
-  margin-top: 18px;
+  margin: 20px 0 auto;
+  padding-bottom: 26px;
   color: var(--c-text-2);
-  font-size: 1rem;
-  line-height: 29px;
+  font-size: clamp(1.0625rem, 1.45vw, 1.3125rem);
+  line-height: 1.45;
+  letter-spacing: -0.02em;
 }
 
 .cl-hero__btn {
   min-height: 56px;
-  margin-top: 28px;
-  padding: 0 19px;
-  font-weight: 500;
-  font-size: 1.125rem;
+  padding-inline: clamp(14px, 5vw, 22px);
+  gap: clamp(14px, 5vw, 24px);
+  max-width: 100%;
+  font-size: 1.0625rem;
 }
 
-.cl-hero__photo {
+.cl-hero__btn svg,
+.cl-floor__arrow {
+  flex: none;
+  transition: transform var(--t-fast);
+}
+
+.cl-hero__media {
   position: relative;
-  display: grid;
+  min-width: 0;
 }
 
 .cl-hero__img {
   width: 100%;
-  height: 100%;
-  aspect-ratio: 453 / 332;
+  aspect-ratio: 1.22;
   object-fit: cover;
-  object-position: 50% 58%;
+  object-position: 50% 55%;
 }
 
-.cl-hero__logo {
+.cl-hero__logo:not(:empty) {
   position: absolute;
   top: 19px;
   left: 20px;
@@ -194,61 +117,129 @@
   object-fit: contain;
 }
 
-.cl-hero__actions {
+.cl-floor {
   display: flex;
-  flex-wrap: wrap;
+  position: absolute;
+  inset: auto auto 18px 16px;
+  max-width: calc(100% - 32px);
+  padding: 7px 18px 7px 9px;
+  background: rgba(255, 255, 255, 0.94);
+  -webkit-backdrop-filter: blur(15px);
+  backdrop-filter: blur(15px);
+  gap: 14px;
   align-items: center;
-  gap: 12px 44px;
-  min-height: 84px;
-  padding: 14px var(--gutter);
-  background: var(--g-warm);
-}
-
-.cl-action {
-  display: flex;
-  align-items: center;
-  gap: 9px;
   border-radius: var(--cl-r);
+  color: var(--c-brand-dark);
+  letter-spacing: -0.02em;
 }
 
-.cl-action__icon {
-  display: grid;
+.cl-floor__icon {
+  width: 68px;
   flex: none;
-  place-items: center;
-  width: 43px;
-  height: 43px;
-  border-radius: 50%;
-  background: var(--c-white);
-  color: var(--c-brand);
 }
 
-.cl-action__icon svg {
-  width: 22px;
-  height: 22px;
-  fill: currentColor;
+.cl-floor__icon svg {
+  width: 100%;
+  height: auto;
 }
 
-.cl-action__text {
+.cl-floor__text {
   display: grid;
+  gap: 4px;
 }
 
-.cl-action__text b {
-  font-weight: 600;
-  font-size: 1rem;
-  line-height: 22px;
-  letter-spacing: -0.01em;
+.cl-floor__place {
+  color: var(--c-text);
+  font-size: max(17px, 1.125rem);
+  font-weight: 650;
+  line-height: 1.25;
 }
 
-.cl-action__text span {
-  color: var(--c-text-brand);
-  font-weight: 500;
-  font-size: 0.75rem;
-  line-height: 18px;
+.cl-floor__more {
+  font-size: max(14px, 0.9375rem);
+  line-height: 1.35;
+  font-weight: 550;
+}
+
+.cl-floor__arrow {
+  margin-left: auto;
+}
+
+.cl-floor:focus-visible {
+  outline: 3px solid var(--c-brand-dark);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .cl-hero__btn:hover svg {
+    transform: translate(2px, -2px);
+  }
+
+  .cl-floor:hover .cl-floor__arrow {
+    transform: translateX(4px);
+  }
 }
 
 @media (hover: hover) {
-  .cl-action:hover b {
-    color: var(--c-brand-dark);
+  .cl-floor:hover .cl-floor__more {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+@media (max-width: 359px) {
+  .cl-floor {
+    gap: 8px;
+    padding-right: 12px;
+  }
+
+  .cl-floor__icon {
+    width: 60px;
+  }
+}
+
+@media (min-width: 740px) {
+  .cl-hero {
+    grid-template-columns: 50% 50%;
+  }
+
+  .cl-hero__info {
+    min-width: 0;
+    padding: 22px 18px 34px clamp(22px, 2.71vw, 39px);
+  }
+
+  .cl-hero__title {
+    font-size: clamp(3.125rem, 6.5vw, 4.625rem);
+  }
+
+  .cl-hero__media {
+    min-height: 406px;
+  }
+
+  .cl-hero__img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .cl-hero__btn {
+    min-height: 64px;
+    padding-inline: 26px;
+    gap: clamp(20px, 2.6vw, 42px);
+    font-size: 1.1875rem;
+  }
+
+  .cl-floor {
+    left: 30px;
+    bottom: 27px;
+    max-width: calc(100% - 60px);
+  }
+}
+
+@media (min-width: 1100px) {
+  .cl-hero__title {
+    font-size: clamp(3.25rem, 4.95vw, 4.625rem);
   }
 }
 
@@ -831,57 +822,6 @@
 
   .cl-top .band__aside {
     background-position: 0 416px;
-  }
-
-  .cl-hero {
-    grid-template-columns: minmax(0, 544fr) minmax(0, 453fr);
-    border-bottom: 1px solid var(--c-line);
-  }
-
-  .cl-hero__info {
-    padding: 22px 20px 40px 39px;
-  }
-
-  .cl-hero__title {
-    margin-top: 35px;
-    font-size: 2.625rem;
-    line-height: 48px;
-  }
-
-  .cl-hero__lead {
-    margin-top: 25px;
-  }
-
-  .cl-hero__btn {
-    min-height: 65px;
-    margin-top: 43px;
-    font-size: 1.25rem;
-  }
-
-  .cl-hero__media {
-    display: grid;
-    grid-template-rows: minmax(0, 1fr) auto;
-    min-height: 416px;
-  }
-
-  .cl-hero__photo {
-    min-height: 0;
-  }
-
-  .cl-hero__img {
-    position: absolute;
-    inset: 0;
-    aspect-ratio: auto;
-  }
-
-  .cl-top .shared-sidebar > :first-child {
-    margin-top: 20px;
-  }
-
-  .cl-hero__actions {
-    flex-wrap: nowrap;
-    gap: clamp(16px, 2.6vw, 44px);
-    padding: 0 20px 0 clamp(16px, 2.4vw, 35px);
   }
 
   .cl-care {
@@ -2098,9 +2038,8 @@
 }
 
 @media (min-width: 1100px) {
-  /* фото кончается ровно по низу второй акции */
   .cl-top .band__aside {
-    padding-bottom: 0;
+    padding-bottom: 24px;
   }
 
   .cl-top .shared-sidebar > :last-child {
@@ -2112,21 +2051,9 @@
   }
 }
 
-/* =====================================================================
-   Правки 09.12 (7): H1 как на других страницах (52), заголовок и подводка выше;
-   «ЦЭМ / 4 этаж» + ссылка на схему — внизу блока, по низу фото; кнопки — шрифт шаблона (600, −2 %)
-   ===================================================================== */
 .cl-btn {
   font-weight: 600;
   letter-spacing: -0.02em;
-}
-
-.cl-hero__title {
-  margin-top: 4px;
-}
-
-.cl-hero__lead {
-  margin-top: 14px;
 }
 
 .cl-doctors__btn,
@@ -2135,28 +2062,6 @@
 }
 
 @media (min-width: 1100px) {
-  .cl-hero__info {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 22px 20px 24px 39px;
-  }
-
-  .cl-hero .page-breadcrumbs {
-    margin-bottom: 22px;
-  }
-
-  .cl-hero__title {
-    margin-top: 0;
-    font-size: 3.25rem;
-    line-height: 60px;
-  }
-
-  .cl-hero__lead {
-    margin-top: 16px;
-  }
-
-  .cl-hero__btn,
   .cl-dirs__all {
     min-height: 65px;
     margin-top: 32px;
@@ -2167,18 +2072,6 @@
 
   .cl-dirs__all {
     margin-top: 38px;
-  }
-
-  .cl-floor {
-    margin-top: auto;
-    padding-top: 28px;
-  }
-}
-
-/* Правки 09.12 (8): акции не упираются в линию — снизу тот же отступ 24, что у «ЦЭМ / 4 этаж»; фото тянется до линии */
-@media (min-width: 1100px) {
-  .cl-top .band__aside {
-    padding-bottom: 24px;
   }
 }
 
