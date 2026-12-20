@@ -1980,12 +1980,14 @@
 .cl-care__item,
 .cl-care__item:first-child {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 50px;
-  grid-template-areas: "name icon" "text text";
+  grid-template-columns: minmax(0, 1fr) var(--cl-care-icon-size);
+  grid-template-areas: "name icon" "text icon";
+  grid-template-rows: auto auto;
+  --cl-care-icon-size: clamp(66px, 5.2vw, 106px);
   column-gap: 12px;
   align-content: start;
   justify-items: stretch;
-  padding: 8px 14px 18px 15px;
+  padding: 22px 26px 22px 17px;
   border: 1px solid var(--c-line);
   border-radius: 3px;
   background: var(--c-white);
@@ -1994,28 +1996,29 @@
 
 .cl-care__icon {
   grid-area: icon;
-  width: 50px;
-  height: 50px;
+  align-self: center;
+  width: var(--cl-care-icon-size);
+  height: var(--cl-care-icon-size);
 }
 
 .cl-care__icon svg {
-  width: 28px;
-  height: 28px;
+  width: 56%;
+  height: 56%;
 }
 
 .cl-care__name {
   grid-area: name;
-  align-self: center;
+  align-self: start;
   margin-top: 0;
-  padding-top: 5px;
+  padding-top: 0;
   font-size: 1.25rem;
   line-height: 27px;
 }
 
 .cl-care__text {
   grid-area: text;
-  max-width: none;
-  margin-top: 13px;
+  max-width: 370px;
+  margin-top: 20px;
 }
 
 @media (min-width: 700px) {
@@ -2026,7 +2029,7 @@
   .cl-care__item,
   .cl-care__item:first-child,
   .cl-care__item:nth-child(3) {
-    padding: 8px 14px 18px 15px;
+    padding: 22px 26px 22px 17px;
     border: 1px solid var(--c-line);
   }
 }
@@ -2234,4 +2237,11 @@
   .cl-band--space .podcasts {
     margin-bottom: 0;
   }
+}
+
+@media (max-width: 1099px) {
+  .cl-care__item, .cl-care__item:first-child, .cl-care__item:nth-child(3) {
+    padding: 18px 14px 18px 15px;
+  }
+  .cl-care__text { margin-top: 12px; }
 }
