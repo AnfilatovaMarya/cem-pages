@@ -25,7 +25,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"MedicalClinic","name":"Центр экспертной медицины","alternateName":"ЦЭМ","telephone":"+78009876754","email":"hello@cem.ru","address":{"@type":"PostalAddress","streetAddress":"Светлановский проспект, 83","addressLocality":"Санкт-Петербург","addressCountry":"RU"}}</script>
   
-  <link rel="stylesheet" href="css/clinic.css?v=20261220-8">
+  <link rel="stylesheet" href="css/clinic.css?v=20261220-9">
 </head>
 
 <body class="page page-batch page-clinic" id="top">
@@ -372,19 +372,27 @@
           <section data-block="clinic-booking" class="cl-book" id="clinic-booking" aria-labelledby="cl-book-title">
             <div class="cl-book__grid">
               <div class="cl-book__intro">
-                <h2 class="cl-book__title" id="cl-book-title">Запишитесь на&nbsp;приём <em>в&nbsp;удобное время</em></h2>
-                <p class="cl-book__lead">Оставьте имя и&nbsp;телефон&nbsp;— администратор перезвонит, подберёт врача и&nbsp;согласует день визита.</p>
-                <p class="cl-book__stat"><b>24/7</b><span>поддержка пациентов<br>без выходных</span></p>
+                <h2 class="cl-book__title" id="cl-book-title" data-cl-karaoke>Не знаете, с чего начать?</h2>
+                <p class="cl-book__lead">Расскажите нам, что вас интересует, — поможем найти нужного специалиста или направление в ЦЭМ.</p>
               </div>
               <form class="form cl-book__form" data-form novalidate action="https://alliancefit.online/api/request/" method="post" aria-labelledby="cl-book-title"><input type="hidden" name="sessid" value=""><!-- sessid подставляет Bitrix -->
                 <input type="hidden" name="clinic" value="Три поколения">
                 <div class="visually-hidden" aria-hidden="true" inert><label for="cb-hp">Оставьте это поле пустым</label><input id="cb-hp" name="cem_hp" type="text" tabindex="-1" autocomplete="off"></div>
+                <fieldset class="cl-book__topics">
+                  <legend>Что вас интересует? <span>Необязательно</span></legend>
+                  <div class="cl-book__options">
+                    <label><input type="radio" name="interest" value="Врач для взрослого"><span>Врач для взрослого</span></label>
+                    <label><input type="radio" name="interest" value="Врач для ребёнка"><span>Врач для ребёнка</span></label>
+                    <label><input type="radio" name="interest" value="Обследование"><span>Обследование</span></label>
+                    <label><input type="radio" name="interest" value="Пока не знаю"><span>Пока не знаю</span></label>
+                  </div>
+                </fieldset>
                 <div class="cl-book__fields">
                   <div class="cl-book__pair"><p class="cl-book__say" aria-hidden="true">Здравствуйте! Меня зовут</p><span class="field cl-field cl-field--name"><input class="field__control" id="cb-name" name="name" type="text" autocomplete="name" required placeholder=" " aria-describedby="cb-name-error" maxlength="100"><label class="field__label" for="cb-name">Имя<span class="cl-field__req" aria-hidden="true">*</span></label><span class="field__error" id="cb-name-error" hidden></span></span></div>
                   <div class="cl-book__pair"><p class="cl-book__say" aria-hidden="true">Перезвоните мне по&nbsp;номеру</p><span class="field cl-field cl-field--phone"><input class="field__control" id="cb-phone" name="phone" type="tel" autocomplete="tel" required inputmode="tel" data-phone-mask placeholder=" " aria-describedby="cb-phone-error"><label class="field__label" for="cb-phone">Телефон<span class="cl-field__req" aria-hidden="true">*</span></label><span class="field__error" id="cb-phone-error" hidden></span></span></div>
                 </div>
                 <div class="cl-book__row">
-                  <button class="btn btn--primary cl-btn cl-book__submit" type="submit" data-loading-text="Отправляем…">Записаться</button>
+                  <button class="btn btn--primary cl-btn cl-book__submit" type="submit" data-loading-text="Отправляем…">Жду звонка</button>
                   <div class="form-consents cl-book__consent" role="group" aria-label="Обязательное соглашение"><div class="checkbox"><input class="checkbox__input" id="cb-consent" name="privacy_consent" type="checkbox" value="Y" required aria-describedby="cb-consent-error"><label class="checkbox__label" for="cb-consent"><span class="checkbox__box"><img class="checkbox__check" src="img/consent-checked.svg" alt="" aria-hidden="true"></span><span class="checkbox__text">Я принимаю <a class="checkbox__link ul" href="https://alliancefit.online/local/templates/cem/assets/documents/privacy-policy.pdf" target="_blank" rel="noopener">Политику конфиденциальности</a></span></label><p class="field__error" id="cb-consent-error" hidden></p></div></div>
                 </div>
                 <p class="form__error" data-form-error role="alert" hidden></p>
@@ -744,5 +752,5 @@
   </template>
 
 
-<script src="js/clinic.js?v=20261209194742" defer></script>
+<script src="js/clinic.js?v=20261220-9" defer></script>
 </body></html>

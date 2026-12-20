@@ -54,6 +54,7 @@
     });
     node.parentNode.replaceChild(frag, node);
   });
+  title.setAttribute("data-karaoke-ready", "");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   var frame = 0;
   var update = function () {

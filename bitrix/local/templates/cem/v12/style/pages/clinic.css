@@ -2246,3 +2246,45 @@
   }
   .cl-care__text { margin-top: 12px; }
 }
+
+/* Форма записи в клинику */
+.cl-book {
+  background: linear-gradient(135deg, #f6f7fb 0%, #fff6ee 100%);
+  border: 0;
+  padding: clamp(32px, 4vw, 64px);
+}
+.cl-book__grid { gap: clamp(28px, 4vw, 64px); }
+.cl-book__title {
+  font-size: clamp(2.5rem, 4.5vw, 4.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+.cl-book__title .cl-karaoke__word { color: var(--c-brand-dark); }
+.cl-book__title[data-karaoke-ready] .cl-karaoke__word { color: #9da7c0; }
+.cl-book__title[data-karaoke-ready] .cl-karaoke__word.is-on { color: var(--c-brand-dark); }
+.cl-book__lead { max-width: 430px; font-size: 1.0625rem; line-height: 1.6; }
+.cl-book__form {
+  padding: clamp(20px, 2.5vw, 34px);
+  border-radius: var(--cl-r);
+  background: var(--c-white);
+}
+.cl-book__topics { border: 0; padding: 0; margin: 0 0 26px; min-width: 0; }
+.cl-book__topics legend { padding: 0; margin-bottom: 12px; font-weight: 600; font-size: 1rem; }
+.cl-book__topics legend span { margin-left: 6px; color: var(--c-text-2); font-weight: 400; font-size: .8125rem; }
+.cl-book__options { display: flex; flex-wrap: wrap; gap: 8px; }
+.cl-book__options label { position: relative; cursor: pointer; }
+.cl-book__options input { position: absolute; opacity: 0; }
+.cl-book__options label span {
+  display: block; padding: 10px 14px; border: 1px solid #d4d9df; border-radius: 999px;
+  color: var(--c-brand-dark); font-size: .875rem; line-height: 1.25;
+}
+.cl-book__options input:checked + span { background: var(--g-brand); border-color: transparent; color: white; }
+.cl-book__options input:focus-visible + span { outline: 3px solid var(--c-brand-dark); outline-offset: 3px; }
+.cl-book__fields { gap: 16px; }
+.cl-book__row { margin-top: 24px; }
+@media (min-width: 1100px) {
+  .cl-book__grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cl-book__title[data-karaoke-ready] .cl-karaoke__word { color: var(--c-brand-dark); transition: none; }
+}
