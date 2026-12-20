@@ -1982,10 +1982,10 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--cl-care-icon-size);
   grid-template-areas: "name icon" "text icon";
-  grid-template-rows: auto auto;
+  grid-template-rows: auto 1fr;
   --cl-care-icon-size: clamp(66px, 5.2vw, 106px);
   column-gap: 12px;
-  align-content: start;
+  align-content: stretch;
   justify-items: stretch;
   padding: 22px 26px 22px 17px;
   border: 1px solid var(--c-line);
@@ -2017,6 +2017,7 @@
 
 .cl-care__text {
   grid-area: text;
+  align-self: start;
   max-width: 370px;
   margin-top: 20px;
 }
