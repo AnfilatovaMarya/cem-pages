@@ -2374,3 +2374,5 @@
 @media (prefers-reduced-motion: reduce) {
   .cl-book__title[data-karaoke-ready] .cl-karaoke__word { color: white; transition: none; }
 }
+
+.cl-book__title { font-weight: 700; }
