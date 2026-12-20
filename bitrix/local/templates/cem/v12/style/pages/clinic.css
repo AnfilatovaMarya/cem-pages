@@ -45,28 +45,98 @@
 
 .cl-floor {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 7px;
-  font-weight: 500;
-  font-size: 0.875rem;
-  line-height: 25px;
+  gap: 12px 20px;
+  margin-top: 28px;
+}
+
+.cl-floor__place {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 1.125rem;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
 }
 
 .cl-floor__icon {
   display: grid;
   flex: none;
   place-items: center;
-  width: 25px;
-  height: 25px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
-  background: var(--c-bg-soft);
-  color: var(--c-brand);
+  background: var(--c-brand);
+  color: var(--c-white);
 }
 
 .cl-floor__icon svg {
-  width: 15px;
-  height: 15px;
-  fill: currentColor;
+  width: 28px;
+  height: 28px;
+}
+
+.cl-floor__more {
+  min-height: 46px;
+  padding: 0 16px;
+  border: 1px solid var(--c-brand);
+  color: var(--c-brand-dark);
+  font-size: 1rem;
+  transition: background-color var(--t-fast), border-color var(--t-fast), transform var(--t-fast);
+}
+
+@media (hover: hover) {
+  .cl-floor__more:hover {
+    background-color: var(--c-bg-soft);
+    border-color: var(--c-brand-dark);
+  }
+}
+
+@media (max-width: 459px), (min-width: 1100px) and (max-width: 1279px) {
+  .cl-floor {
+    gap: 12px;
+  }
+
+  .cl-floor__place {
+    gap: 8px;
+    font-size: 1rem;
+  }
+
+  .cl-floor__icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .cl-floor__icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .cl-floor__more {
+    padding: 0 10px;
+    font-size: 0.875rem;
+  }
+
+  .cl-floor__more svg {
+    display: none;
+  }
+}
+
+@media (max-width: 359px) {
+  .cl-floor {
+    gap: 8px;
+  }
+
+  .cl-floor__place {
+    gap: 5px;
+    font-size: 0.875rem;
+  }
+
+  .cl-floor__more {
+    padding: 0 5px;
+    font-size: 0.8125rem;
+  }
 }
 
 .cl-hero__title {
@@ -2049,35 +2119,6 @@
 .cl-btn {
   font-weight: 600;
   letter-spacing: -0.02em;
-}
-
-.cl-floor {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 10px;
-  margin-top: 28px;
-}
-
-.cl-floor__icon {
-  margin-right: -3px;
-}
-
-.cl-floor__link {
-  color: var(--c-text-brand);
-  font-weight: 600;
-  font-size: 0.875rem;
-  line-height: 25px;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-  transition: color var(--t-fast);
-}
-
-@media (hover: hover) {
-  .cl-floor__link:hover {
-    color: var(--c-brand-dark);
-  }
 }
 
 .cl-hero__title {
