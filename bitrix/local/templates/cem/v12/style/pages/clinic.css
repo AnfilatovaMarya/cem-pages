@@ -123,7 +123,12 @@
 }
 
 .cl-floor {
+  --floor-pad: min(3cqi, 14px);
   display: flex;
+  padding-inline: var(--floor-pad);
+  margin-inline: calc(-1 * var(--floor-pad));
+  background: var(--c-white);
+  transition: box-shadow var(--t-fast);
   gap: 10px;
   align-items: center;
   border-radius: var(--cl-r);
@@ -167,9 +172,8 @@
 }
 
 @media (hover: hover) {
-  .cl-floor:hover .cl-floor__more {
-    text-decoration: underline;
-    text-underline-offset: 3px;
+  .cl-floor:hover {
+    box-shadow: 0 2px 6px rgba(60, 84, 158, 0.08), 0 8px 24px rgba(60, 84, 158, 0.16);
   }
 }
 
