@@ -2516,3 +2516,21 @@
 .page-clinic .cl-case__media { min-height:151px; align-self:stretch; }
 .page-clinic .cl-case__img { position:absolute; inset:0; width:100%; height:100%; aspect-ratio:auto; object-fit:cover; object-position:center; }
 }
+
+/* Compact clinic contacts above the unchanged site footer. */
+.page-clinic .cl-contacts { display:grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap:48px; margin:40px 0 0; padding:64px 40px 80px; background:#f8f8f8; }
+.page-clinic .cl-contacts__title { margin:0; font-size:clamp(30px,3vw,54px); line-height:1.12; }
+.page-clinic .cl-contacts__site { display:inline-flex; gap:24px; margin-top:64px; color:var(--c-brand); font-size:26px; }
+.page-clinic .cl-contacts__list { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:60px 24px; border:0; align-content:start; }
+.page-clinic .cl-contacts__list li { border:0; min-width:0; }
+.page-clinic .cl-contact { display:flex; flex-direction:column; align-items:flex-start; gap:12px; padding:0; border:0; }
+.page-clinic .cl-contact__num { display:none; }
+.page-clinic .cl-contact__label { color:var(--c-brand); font-size:14px; line-height:1.4; }
+.page-clinic .cl-contact__value { font-size:17px; line-height:1.4; font-weight:400; }
+.page-clinic .cl-contacts__address { grid-column:span 2; }
+.page-clinic .cl-contacts__address p { margin-top:10px; font-size:17px; line-height:1.5; }
+.page-clinic .cl-contacts__route { grid-column:span 2; align-self:center; }
+.page-clinic .cl-contacts__route .btn { width:100%; min-height:60px; font-size:19px; }
+.cl-contacts-map iframe { display:block; width:100%; height:375px; border:0; }
+@media(max-width:1099px) { .page-clinic .cl-contacts { grid-template-columns:1fr; padding:36px var(--gutter); gap:32px; } .page-clinic .cl-contacts__site { margin-top:24px; } }
+@media(max-width:600px) { .page-clinic .cl-contacts__list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 16px; } .cl-contacts-map iframe { height:300px; } }
