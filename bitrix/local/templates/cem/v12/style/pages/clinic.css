@@ -2462,3 +2462,19 @@
 .cl-band--faq .cl-book__title { font-size:clamp(23px,5.5vw,36px); }
 .cl-band--faq .cl-book__eyebrow { margin-bottom:18px; }
 }
+
+/* Booking edges follow the adjacent FAQ; hover preserves field contrast. */
+.cl-band--faq .cl-book { padding-inline:var(--gutter); }
+@media(min-width:1100px) {
+.cl-band--faq .cl-book { padding:0 22px 0 39px; }
+}
+.cl-book .cl-field .field__control { transition:background-color .2s ease,border-color .2s ease,box-shadow .2s ease; }
+.cl-book .cl-book__submit { transition:box-shadow .22s ease,transform .22s ease; }
+@media(hover:hover) {
+.cl-book .cl-field .field__control:hover:not(:focus) { background:rgba(255,255,255,.09); border-color:white; box-shadow:0 3px 12px rgba(90,65,112,.09); }
+.cl-book .cl-field .field__control:hover:placeholder-shown:not(:focus) + .field__label { color:white; }
+.cl-book .cl-book__submit:hover { background:white; color:#5c78eb; box-shadow:0 10px 24px rgba(83,60,117,.22),0 2px 6px rgba(83,60,117,.1); transform:translateY(-2px); }
+.cl-book .cl-book__submit:hover::after { opacity:0; }
+}
+.cl-book .cl-book__submit:active { transform:translateY(0); }
+@media(prefers-reduced-motion:reduce) { .cl-book .cl-book__submit { transition:none; transform:none; } }
