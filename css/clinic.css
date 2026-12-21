@@ -2489,9 +2489,11 @@
 .page-clinic .cl-contact__label,
 .page-clinic .cl-contacts__hours div,
 .page-clinic .cl-faq .faq-item__a,
-.page-clinic .cl-faq .faq-item__a p { font-size:18px; line-height:1.5; }
+.page-clinic .cl-faq .faq-item__a p { font-size:17px; line-height:1.5; }
 .page-clinic :is(.cl-care__text,.cl-dir__text,.cl-case__text,.cl-review__text,.cl-faq .faq-item__a p,.cl-contacts__lead,.cl-infra__lead) { max-width:65ch; text-wrap:pretty; overflow-wrap:break-word; }
 .page-clinic .cl-faq .faq-item__a br { display:none; }
 
-.page-clinic .cl-dirs__lead { font-size:18px; line-height:1.5; max-width:65ch; text-wrap:pretty; }
+.page-clinic .cl-dirs__lead { font-size:17px; line-height:1.5; max-width:65ch; text-wrap:pretty; }
 .page-clinic .cl-dir__text br { display:none; }
+
+.page-clinic .cl-care__text { text-wrap:wrap; line-height:1.5; }
