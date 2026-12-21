@@ -2497,3 +2497,15 @@
 .page-clinic .cl-dir__text br { display:none; }
 
 .page-clinic .cl-care__text { text-wrap:wrap; line-height:1.5; }
+
+/* Specialty cards share the layout and icon scale of the care cards. */
+.page-clinic .cl-dirs__grid { gap:20px; }
+.page-clinic .cl-dir .cl-dir__link { display:grid; grid-template-columns:minmax(0,1fr) clamp(66px,5.2vw,106px); grid-template-rows:auto 1fr; grid-template-areas:"title icon" "text icon"; column-gap:12px; padding:22px 26px 22px 17px; align-items:start; }
+.page-clinic .cl-dir .cl-dir__title { grid-area:title; padding-top:0; align-self:start; font-size:1.25rem; line-height:27px; }
+.page-clinic .cl-dir__icon { grid-area:icon; align-self:center; width:clamp(66px,5.2vw,106px); height:clamp(66px,5.2vw,106px); object-fit:contain; }
+.page-clinic .cl-dir__text { grid-area:text; margin-top:20px; font-size:17px; line-height:1.5; text-wrap:wrap; }
+.page-clinic .cl-dir__text br { display:initial; }
+@media(max-width:699px) {
+.page-clinic .cl-dir .cl-dir__link { padding:18px 14px 18px 15px; grid-template-columns:minmax(0,1fr) 66px; }
+.page-clinic .cl-dir__icon { width:66px; height:66px; }
+}
