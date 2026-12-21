@@ -2417,3 +2417,25 @@
 .cl-book__options label span { font-size:14px; padding:14px 8px; border-radius:30px 0 40px 30px; }
 }
 @media(prefers-reduced-motion:reduce) { .cl-book__title[data-karaoke-ready] .cl-karaoke__word { color:white; } }
+
+@media(min-width:1100px) {
+.cl-band--space .band__main { padding:32px 18px 48px 32px; display:block; min-width:0; }
+.cl-band--space .cl-space { margin:0; display:block; }
+.cl-band--space .cl-space__frame { display:block; margin-top:30px; }
+.cl-band--space .cl-space__slide { min-height:0; }
+.cl-band--space .cl-space__slide img { position:static; height:auto; aspect-ratio:1184 / 478; }
+.cl-band--space .cl-space__nav { width:42px; height:42px; margin-top:-21px; }
+.cl-band--space .cl-space__nav--prev { left:24px; }
+.cl-band--space .cl-space__nav--next { right:24px; }
+.cl-band--space .cl-doctors { margin-top:16px; padding:20px 18px; min-height:164px; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:20px; }
+.cl-band--space .cl-doctors__title { font-size:24px; line-height:26px; }
+.cl-band--space .cl-doctors__btn { min-height:50px; margin-top:22px; font-size:14px; padding-inline:20px; }
+.cl-band--space .cl-doctors__list { gap:10px; }
+.cl-band--space .cl-doctors__list li:nth-child(n) { display:block; }
+.cl-band--space .cl-doctors__list img { width:clamp(64px,6.55vw,104px); height:clamp(64px,6.55vw,104px); }
+.cl-band--space .band__aside { padding:68px 12px 48px 18px; }
+.cl-band--space .podcasts { margin:0; padding:0; }
+.cl-band--space .aside-block__head { margin:0 0 16px; }
+.cl-band--space .aside-block__list { display:grid; gap:22px; margin:0; padding:0; }
+.cl-band--space .media-card__img { width:100%; aspect-ratio:240 / 151; object-fit:cover; }
+}
