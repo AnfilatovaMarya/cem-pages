@@ -2439,3 +2439,26 @@
 .cl-band--space .aside-block__list { display:grid; gap:22px; margin:0; padding:0; }
 .cl-band--space .media-card__img { width:100%; aspect-ratio:240 / 151; object-fit:cover; }
 }
+
+/* Compact booking card beside the news column. */
+.cl-band--faq .cl-book { padding:0; margin:0 0 44px; }
+.cl-band--faq .cl-book__eyebrow { color:var(--c-text,#292929); margin:0 0 28px; font-size:14px; letter-spacing:.14em; }
+.cl-band--faq .cl-book__grid { grid-template-columns:minmax(0,1fr) 31%; padding:3.3%; gap:4%; border-radius:3.3cqw 3.3cqw 0 3.3cqw; }
+.cl-band--faq .cl-book__intro { padding:0; }
+.cl-band--faq .cl-book__title { font-size:3.55cqw; line-height:1.27; }
+.cl-band--faq .cl-book__form { grid-column:auto; display:flex; flex-direction:column; gap:14px; min-width:0; }
+.cl-band--faq .cl-book__fields { display:grid; grid-template-columns:1fr; gap:14px; }
+.cl-band--faq .cl-book__row { gap:12px; }
+.cl-band--faq .cl-book__topics { margin-top:24px; }
+.cl-band--faq .cl-book__consent .checkbox__text { font-size:10px; }
+@media(min-width:1100px) {
+.cl-band--faq .band__main { padding-top:36px; }
+.cl-band--faq .band__aside { padding-top:36px; }
+.cl-band--faq .news { margin-top:0; }
+.cl-band--faq .cl-faq { margin-top:0; }
+}
+@media(max-width:760px) {
+.cl-band--faq .cl-book__grid { grid-template-columns:1fr; padding:24px; gap:24px; border-radius:28px 28px 0 28px; }
+.cl-band--faq .cl-book__title { font-size:clamp(23px,5.5vw,36px); }
+.cl-band--faq .cl-book__eyebrow { margin-bottom:18px; }
+}

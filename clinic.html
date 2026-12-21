@@ -369,14 +369,19 @@
           </section>
 
 <!-- ================= Запись в клинику: крупный заголовок и форма-предложение ================= -->
+
+        </div>
+
+<!-- ================= Вторая полоса: FAQ + отзывы | акции + «Оставьте отзыв» ================= -->
+        <div class="band page-columns cl-band cl-band--faq"><div class="band__main page-body">
           <section data-block="clinic-booking" class="cl-book" id="clinic-booking" aria-labelledby="cl-book-title">
+            <p class="cl-book__eyebrow">Запись на приём</p>
             <div class="cl-book__grid">
               <div class="cl-book__intro">
-                <p class="cl-book__eyebrow">Запись на приём</p>
+                
                 <h2 class="cl-book__title" id="cl-book-title" data-cl-karaoke>Не знаете с чего начать?<br>Расскажите нам, что вас<br>интересует, мы поможем найти<br>нужного специалиста</h2>
                 
               </div>
-              <div class="cl-book__portrait"><img src="img/clinic/doctor-2.jpg" alt="" loading="lazy"></div>
               <form id="clinic-request" class="form cl-book__form" data-form novalidate action="https://alliancefit.online/api/request/" method="post" aria-labelledby="cl-book-title"><input type="hidden" name="sessid" value=""><!-- sessid подставляет Bitrix -->
                 <input type="hidden" name="clinic" value="Три поколения">
                 <div class="visually-hidden" aria-hidden="true" inert><label for="cb-hp">Оставьте это поле пустым</label><input id="cb-hp" name="cem_hp" type="text" tabindex="-1" autocomplete="off"></div>
@@ -399,14 +404,10 @@
                     <label><input form="clinic-request" type="radio" name="interest" value="Врач для взрослого"><span>Врач для взрослого</span></label>
                     <label><input form="clinic-request" type="radio" name="interest" value="Врач для ребёнка"><span>Врач для ребёнка</span></label>
                     <label><input form="clinic-request" type="radio" name="interest" value="Обследование"><span>Обследование</span></label>
-                    <label><input form="clinic-request" type="radio" name="interest" value="Пока не знаю"><span>Пока не знаю</span></label>
+                    <label><input form="clinic-request" type="radio" name="interest" value="Только спросить"><span>Только спросить</span></label>
                   </div>
                 </fieldset>
           </section>
-        </div>
-
-<!-- ================= Вторая полоса: FAQ + отзывы | акции + «Оставьте отзыв» ================= -->
-        <div class="band page-columns cl-band cl-band--faq"><div class="band__main page-body">
 
           <section data-block="faq" class="faq cl-faq" aria-labelledby="faq-title" data-faq data-faq-page-size="6" data-faq-mobile-page-size="4">
             <div class="section-head">
