@@ -54,17 +54,25 @@
     });
     node.parentNode.replaceChild(frag, node);
   });
+  title.setAttribute("data-karaoke-ready", "");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var frame = 0;
-  var update = function () {
-    frame = 0;
-    var vh = window.innerHeight;
-    var progress = reduce.matches ? 1 : Math.max(0, Math.min(1, (vh * 0.95 - title.getBoundingClientRect().top) / (vh * 0.8)));
-    var count = Math.round(progress * words.length);
-    words.forEach(function (w, i) { w.classList.toggle("is-on", i < count); });
+  var timers = [];
+  var clear = function () { timers.forEach(clearTimeout); timers = []; };
+  var play = function () {
+    clear();
+    words.forEach(function (word, index) {
+      word.classList.remove("is-on");
+      if (reduce.matches) { word.classList.add("is-on"); return; }
+      timers.push(setTimeout(function () { word.classList.add("is-on"); }, 450 + index * 180));
+    });
   };
-  var schedule = function () { if (!frame) frame = requestAnimationFrame(update); };
-  window.addEventListener("scroll", schedule, { passive: true });
-  window.addEventListener("resize", schedule, { passive: true });
-  update();
+  if (!("IntersectionObserver" in window)) { play(); return; }
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) { play(); }
+      else { clear(); words.forEach(function (word) { word.classList.remove("is-on"); }); }
+    });
+  }, { threshold: 0.25 });
+  observer.observe(title);
+
 })();
