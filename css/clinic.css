@@ -51,7 +51,7 @@
 .cl-hero__title {
   margin-top: auto;
   font-size: 2rem;
-  font-size: clamp(1.875rem, 12.4cqi, 4.5rem);
+  font-size: calc(clamp(1.875rem, 12.4cqi, 4.5rem) - 4px);
   font-weight: 600;
   letter-spacing: -0.05em;
   line-height: 1.04;
