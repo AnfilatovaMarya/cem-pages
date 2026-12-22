@@ -67,3 +67,19 @@
     });
   });
 })();
+
+(function () {
+  const motion = window.matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+  document.querySelectorAll('.ct-intro, .ct-write2__card').forEach(function (panel) {
+    panel.addEventListener('pointermove', function (event) {
+      if (!motion.matches) return;
+      const bounds = panel.getBoundingClientRect();
+      panel.style.setProperty('--contact-x', (100 * (event.clientX - bounds.left) / bounds.width) + '%');
+      panel.style.setProperty('--contact-y', (100 * (event.clientY - bounds.top) / bounds.height) + '%');
+    });
+    panel.addEventListener('pointerleave', function () {
+      panel.style.removeProperty('--contact-x');
+      panel.style.removeProperty('--contact-y');
+    });
+  });
+})();

@@ -1448,3 +1448,18 @@
 .ct-design-aside .ct-news .media-card__img { aspect-ratio:1.55; height:auto; object-fit:cover; }
 
 .ct-design-main #ct-find-title { font-size:clamp(32px,3.1vw,56px); }
+
+.ct-design-social .ct-network-icon {
+  display:grid; place-items:center; width:30px; height:30px;
+  border-radius:50%; background:#fff; color:#627bd4;
+}
+.ct-network-icon :is(svg,img) { width:20px; height:20px; object-fit:contain; }
+.ct-network-icon img { filter:brightness(0) saturate(100%) invert(49%) sepia(75%) saturate(666%) hue-rotate(191deg); }
+.page-contacts .ct-write2__form :is(.field__control,.field__label) { font-size:18px; }
+.page-contacts .ct-write2__form .checkbox__text { font-size:12px; line-height:18px; }
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .page-contacts :is(.ct-intro,.ct-write2__card) {
+    background-size:155% 155%; background-position:var(--contact-x,50%) var(--contact-y,50%);
+    transition:background-position 650ms ease-out;
+  }
+}
