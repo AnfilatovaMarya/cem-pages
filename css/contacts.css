@@ -1402,3 +1402,47 @@
 .page-contacts .ct-hot__stats { grid-template-columns:1fr; }
 .page-contacts .ct-hot__email { font-size:20px; }
 }
+
+/* Layout supplied by the client in the Contacts PDF. */
+.ct-design-layout { display:grid; grid-template-columns:minmax(0,1fr) 300px; }
+.ct-design-main { min-width:0; }
+.page-contacts .ct-intro { min-height:0; padding:24px 40px 64px; border-radius:0 80px 80px 80px; background:linear-gradient(125deg,#6b83d8,#aba5eb 70%,#dcb5ce); }
+.ct-intro #ct-title { font-size:clamp(36px,3vw,56px); font-weight:600; margin:42px 0 64px; letter-spacing:-.04em; }
+.ct-design-columns { display:grid; grid-template-columns:1.15fr 1fr 1.1fr .8fr; gap:30px; }
+.ct-design-columns h2 { font-size:12px; text-transform:uppercase; letter-spacing:.08em; margin:0 0 16px; font-weight:500; }
+.ct-design-columns p { font-size:16px; line-height:1.5; min-height:48px; margin-bottom:24px; }
+.ct-design-value { display:block; font-size:28px; white-space:nowrap; letter-spacing:-.04em; }
+.ct-design-value::before { content:""; display:block; width:34px; border-top:2px solid #ffffff88; margin-bottom:14px; }
+.ct-design-call { display:block; margin-top:24px; border:1px solid #ffffff99; border-radius:30px; padding:14px 28px; color:white; background:transparent; cursor:pointer; }
+.ct-design-social { display:grid; gap:18px; font-size:16px; }
+.ct-design-social a { display:flex; gap:12px; align-items:center; }
+.ct-design-social span { font-size:26px; line-height:1; }
+.ct-design-columns .ct-avatars { margin:0; }
+.ct-design-aside { padding:40px 24px; border-left:1px solid var(--c-line); min-width:0; }
+.page-contacts .ct-design-aside .ct-depts { padding:0; margin:0; }
+.ct-design-aside .ct-depts .about-h2 { font-size:20px; line-height:1.4; }
+.ct-design-aside .ct-depts__grid { display:grid; grid-template-columns:1fr; gap:18px; margin-top:18px; }
+.ct-design-aside .ct-dept { padding:20px; border:1px solid var(--c-line); border-radius:4px; background:white; min-height:0; }
+.ct-design-aside .ct-dept__title { font-size:21px; line-height:1.25; }
+.ct-design-aside .ct-dept__text { display:block; font-size:14px; line-height:1.5; min-height:76px; margin-top:12px; }
+.ct-design-aside .ct-dept__links { border-top:1px solid var(--c-line); padding-top:18px; margin-top:24px; font-size:16px; }
+.ct-design-aside .ct-news { margin-top:48px; padding:0; }
+.page-contacts .ct-design-main .ct-find { padding:70px 40px 60px; margin:0; }
+.ct-design-main .ct-find .pt-list__head { display:grid; grid-template-columns:1.2fr 1fr; align-items:start; gap:24px; }
+.ct-design-main .ct-find__grid { grid-template-columns:1.2fr 1fr; gap:18px; }
+.ct-design-main .ct-place,.ct-design-main .ct-map { min-height:460px; }
+.ct-design-main .ct-map__frame { height:100%; min-height:460px; }
+.page-contacts .ct-design-main .ct-faq { margin:0; padding:70px 40px 50px; border-top:1px solid var(--c-line); }
+.page-contacts .ct-design-main .ct-write2 { margin:0; padding:64px 40px 80px; border-top:1px solid var(--c-line); }
+.ct-design-main .ct-write2__card { border-radius:80px 5px 80px 80px; }
+.ct-design-main .ct-write2__form { border:1px solid var(--c-line); border-radius:5px 80px 80px 80px; padding:32px; }
+.ct-design-main .ct-field .field__control { border-radius:40px; }
+@media(max-width:1300px) { .ct-design-columns { grid-template-columns:1fr 1fr; row-gap:32px; } }
+@media(max-width:1099px) { .ct-design-layout { grid-template-columns:1fr; } .ct-design-aside { border-left:0; } .ct-design-aside .ct-depts__grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:699px) { .page-contacts .ct-intro { padding:24px 20px 36px; border-radius:0 40px 40px 40px; } .ct-design-columns { grid-template-columns:1fr; } .ct-intro #ct-title { margin:30px 0; } .ct-design-main .ct-find .pt-list__head,.ct-design-main .ct-find__grid { grid-template-columns:1fr; } .page-contacts .ct-design-main :is(.ct-find,.ct-faq,.ct-write2) { padding:36px 20px; } .ct-design-aside .ct-depts__grid { grid-template-columns:1fr; } }
+
+.ct-design-aside .ct-dept { padding:18px; }
+.ct-design-aside .ct-dept__text { min-height:0; }
+.ct-design-aside .ct-dept__links { margin-top:22px; padding-top:18px; }
+.ct-design-aside .ct-news .media-card:nth-child(n+4) { display:none; }
+.ct-design-aside .ct-news .media-card__img { aspect-ratio:1.55; height:auto; object-fit:cover; }
