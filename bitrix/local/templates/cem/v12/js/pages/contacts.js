@@ -83,3 +83,29 @@
     });
   });
 })();
+
+(function () {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (reducedMotion.matches || !('IntersectionObserver' in window)) return;
+
+  const observer = new IntersectionObserver(function (entries) {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      observer.unobserve(entry.target);
+      if (!reducedMotion.matches && !entry.target.contains(document.activeElement)) {
+        entry.target.animate([
+          { opacity: 0, transform: 'translateY(14px)' },
+          { opacity: 1, transform: 'translateY(0)' }
+        ], { duration: 460, easing: 'cubic-bezier(.2,.7,.2,1)' });
+      }
+    }
+  });
+
+  const blocks = document.querySelectorAll(
+    '.ct-find .pt-list__head, .ct-place, .ct-map, .ct-dept, .ct-faq .section-head, ' +
+    '.ct-faq .faq-item, .ct-write2__card, .ct-write2__form, .ct-news .media-card'
+  );
+  for (const block of blocks) {
+    if (block.getBoundingClientRect().top >= window.innerHeight) observer.observe(block);
+  }
+})();
