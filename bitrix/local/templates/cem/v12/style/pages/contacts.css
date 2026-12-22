@@ -1404,10 +1404,10 @@
 }
 
 /* Layout supplied by the client in the Contacts PDF. */
-.ct-design-layout { display:grid; grid-template-columns:minmax(0,1fr) 300px; }
+.ct-design-layout { display:grid; grid-template-columns:minmax(0,1fr) var(--aside); }
 .ct-design-main { min-width:0; }
 .page-contacts .ct-intro { min-height:0; padding:24px 40px 64px; border-radius:0 80px 80px 80px; background:linear-gradient(125deg,#6b83d8,#aba5eb 70%,#dcb5ce); }
-.ct-intro #ct-title { font-size:clamp(36px,3vw,56px); font-weight:600; margin:42px 0 64px; letter-spacing:-.04em; }
+.ct-intro #ct-title { font-size:clamp(44px,4.2vw,76px); font-weight:600; margin:42px 0 64px; letter-spacing:-.04em; }
 .ct-design-columns { display:grid; grid-template-columns:1.15fr 1fr 1.1fr .8fr; gap:30px; }
 .ct-design-columns h2 { font-size:12px; text-transform:uppercase; letter-spacing:.08em; margin:0 0 16px; font-weight:500; }
 .ct-design-columns p { font-size:16px; line-height:1.5; min-height:48px; margin-bottom:24px; }
@@ -1446,3 +1446,5 @@
 .ct-design-aside .ct-dept__links { margin-top:22px; padding-top:18px; }
 .ct-design-aside .ct-news .media-card:nth-child(n+4) { display:none; }
 .ct-design-aside .ct-news .media-card__img { aspect-ratio:1.55; height:auto; object-fit:cover; }
+
+.ct-design-main #ct-find-title { font-size:clamp(32px,3.1vw,56px); }
