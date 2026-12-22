@@ -1470,3 +1470,15 @@
 }
 
 .ct-write2__card { --flow-left:#ad9cdb; --flow-mid:#dcb4cb; --flow-right:#f5ae8f; --flow-glow:#f4c9bd; }
+
+.ct-design-social .ct-network-icon { width:26px; height:26px; }
+.ct-network-icon .social__icon { width:15px; height:15px; }
+.ct-network-icon .social__icon--rutube { width:11px; height:10px; }
+.ct-network-icon:has(img)::before { width:12px; height:12px; }
+@media (min-width:1301px) {
+  .ct-design-columns { grid-template-rows:auto auto auto auto; row-gap:0; }
+  .ct-design-columns > div { display:grid; grid-template-rows:subgrid; grid-row:1 / 5; align-items:start; }
+  .ct-design-columns > div > :is(.ct-design-value,.ct-avatars) { align-self:end; }
+  .ct-design-social { grid-row:2 / 4; align-self:stretch; align-content:space-between; gap:8px; }
+  .ct-design-call { justify-self:start; }
+}
