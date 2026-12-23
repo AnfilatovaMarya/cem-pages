@@ -1490,3 +1490,12 @@
   .ct-line-mask > span { display:block; transform:translateY(110%); transition:transform 1.2s cubic-bezier(.22,1,.36,1); }
   .ct-visible .ct-line-mask > span { transform:none; }
 }
+
+.ct-design-columns h2 { font-size:14px; }
+.ct-design-columns p, .ct-design-social { font-size:18px; }
+.ct-design-columns .ct-design-value { font-size:30px; }
+.ct-design-columns .ct-design-call {
+  background:white;
+  border-color:white;
+  color:#425ca9;
+}
