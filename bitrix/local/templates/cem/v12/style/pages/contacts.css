@@ -1482,3 +1482,11 @@
   .ct-design-social { grid-row:2 / 4; align-self:stretch; align-content:space-between; gap:8px; }
   .ct-design-call { justify-self:start; }
 }
+
+@media (prefers-reduced-motion:no-preference) {
+  .ct-block-reveal { opacity:0; transform:translateY(40px); transition:opacity 1s cubic-bezier(.22,1,.36,1), transform 1.2s cubic-bezier(.22,1,.36,1); }
+  .ct-block-reveal.ct-visible,.ct-block-reveal:focus-within { opacity:1; transform:none; }
+  .ct-line-mask { display:block; overflow:hidden; padding-bottom:.08em; margin-bottom:-.08em; }
+  .ct-line-mask > span { display:block; transform:translateY(110%); transition:transform 1.2s cubic-bezier(.22,1,.36,1); }
+  .ct-visible .ct-line-mask > span { transform:none; }
+}
