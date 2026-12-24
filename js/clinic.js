@@ -80,6 +80,15 @@
 (function () {
   const form = document.getElementById('clinic-request');
   if (!form) return;
+  const errorBox = form.querySelector('[data-form-error]');
+  new MutationObserver(() => {
+    if (errorBox.hidden || !/failed to fetch|load failed|networkerror|unexpected token|unexpected end of json/i.test(errorBox.textContent)) return;
+    errorBox.replaceChildren('Не удалось подтвердить отправку. Попробуйте позже или ');
+    const phone = document.createElement('a');
+    phone.href = 'tel:88008765643';
+    phone.textContent = 'позвоните в клинику';
+    errorBox.append(phone, '.');
+  }).observe(errorBox, { childList:true, attributes:true, attributeFilter:['hidden'] });
   const submit = form.querySelector('[type="submit"]');
   form.addEventListener('submit', event => {
     if (form.classList.contains('form--sent') || submit.getAttribute('aria-busy') === 'true') {
