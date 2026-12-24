@@ -76,3 +76,24 @@
   observer.observe(title);
 
 })();
+
+(function () {
+  const form = document.getElementById('clinic-request');
+  if (!form) return;
+  const submit = form.querySelector('[type="submit"]');
+  form.addEventListener('submit', event => {
+    if (form.classList.contains('form--sent') || submit.getAttribute('aria-busy') === 'true') {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+  }, true);
+  new MutationObserver(() => {
+    submit.disabled = submit.getAttribute('aria-busy') === 'true' || form.classList.contains('form--sent');
+    const panel = form.querySelector('.form-success');
+    if (!panel || panel.dataset.clReady) return;
+    panel.dataset.clReady = "true";
+    panel.querySelector('.form-success__title').textContent = 'Спасибо за сообщение!';
+    panel.querySelector('.form-success__text').textContent = 'Мы с вами свяжемся.';
+    panel.querySelector('[data-form-again]').textContent = 'Отправить ещё сообщение';
+  }).observe(form, { childList:true, attributes:true, subtree:true, attributeFilter:['aria-busy','class'] });
+})();

@@ -33,7 +33,7 @@
   <link rel="stylesheet" href="/local/templates/cem/v12/style/components/sidebar.css?v=1795423652">
   <link rel="stylesheet" href="/local/templates/cem/v12/style/components/breadcrumbs.css?v=1795423652">
   <!-- новая страница -->
-  <link rel="stylesheet" href="/local/templates/cem/v12/style/pages/clinic.css?v=20261220-10">
+  <link rel="stylesheet" href="/local/templates/cem/v12/style/pages/clinic.css?v=booking-success-1">
 </head>
 
 <body class="page page-batch page-clinic" id="top"><a class="skip-link" href="#main">Перейти к&nbsp;содержанию</a><header data-block="header" class="header">
@@ -389,15 +389,15 @@
               </div>
               <form id="clinic-request" class="form cl-book__form" data-form novalidate action="/api/request/" method="post" aria-labelledby="cl-book-title"><input type="hidden" name="sessid" value=""><!-- sessid подставляет Bitrix -->
                 <input type="hidden" name="clinic" value="Три поколения">
-                <div class="visually-hidden" aria-hidden="true" inert><label for="cb-hp">Оставьте это поле пустым</label><input id="cb-hp" name="cem_hp" type="text" tabindex="-1" autocomplete="off"></div>
+                <div class="visually-hidden" aria-hidden="true" inert><label for="clinic-book-hp">Оставьте это поле пустым</label><input id="clinic-book-hp" name="cem_hp" type="text" tabindex="-1" autocomplete="off"></div>
                 
                 <div class="cl-book__fields">
-                  <div class="cl-book__pair"><span class="field cl-field cl-field--name"><input class="field__control" id="cb-name" name="name" type="text" autocomplete="name" required placeholder=" " aria-describedby="cb-name-error" maxlength="100"><label class="field__label" for="cb-name">Имя<span class="cl-field__req" aria-hidden="true">*</span></label><span class="field__error" id="cb-name-error" hidden></span></span></div>
-                  <div class="cl-book__pair"><span class="field cl-field cl-field--phone"><input class="field__control" id="cb-phone" name="phone" type="tel" autocomplete="tel" required inputmode="tel" data-phone-mask placeholder=" " aria-describedby="cb-phone-error"><label class="field__label" for="cb-phone">Телефон<span class="cl-field__req" aria-hidden="true">*</span></label><span class="field__error" id="cb-phone-error" hidden></span></span></div>
+                  <div class="cl-book__pair"><span class="field cl-field cl-field--name"><input class="field__control" id="clinic-book-name" name="name" type="text" autocomplete="name" required placeholder=" " aria-describedby="clinic-book-name-error" maxlength="100"><label class="field__label" for="clinic-book-name">Имя<span class="cl-field__req" aria-hidden="true">*</span></label><span class="field__error" id="clinic-book-name-error" hidden></span></span></div>
+                  <div class="cl-book__pair"><span class="field cl-field cl-field--phone"><input class="field__control" id="clinic-book-phone" name="phone" type="tel" autocomplete="tel" required inputmode="tel" data-phone-mask placeholder=" " aria-describedby="clinic-book-phone-error"><label class="field__label" for="clinic-book-phone">Телефон<span class="cl-field__req" aria-hidden="true">*</span></label><span class="field__error" id="clinic-book-phone-error" hidden></span></span></div>
                 </div>
                 <div class="cl-book__row">
                   <button class="btn btn--primary cl-btn cl-book__submit" type="submit" data-loading-text="Отправляем…">Записаться</button>
-                  <div class="form-consents cl-book__consent" role="group" aria-label="Обязательное соглашение"><div class="checkbox"><input class="checkbox__input" id="cb-consent" name="privacy_consent" type="checkbox" value="Y" required aria-describedby="cb-consent-error"><label class="checkbox__label" for="cb-consent"><span class="checkbox__box"><img class="checkbox__check" src="/local/templates/cem/assets/internal/consent-checked.svg?v=20261120" alt="" aria-hidden="true"></span><span class="checkbox__text">Я принимаю <a class="checkbox__link ul" href="/local/templates/cem/assets/documents/privacy-policy.pdf" target="_blank" rel="noopener">Политику конфиденциальности</a></span></label><p class="field__error" id="cb-consent-error" hidden></p></div></div>
+                  <div class="form-consents cl-book__consent" role="group" aria-label="Обязательное соглашение"><div class="checkbox"><input class="checkbox__input" id="clinic-book-consent" name="privacy_consent" type="checkbox" value="Y" required aria-describedby="clinic-book-consent-error"><label class="checkbox__label" for="clinic-book-consent"><span class="checkbox__box"><img class="checkbox__check" src="/local/templates/cem/assets/internal/consent-checked.svg?v=20261120" alt="" aria-hidden="true"></span><span class="checkbox__text">Я принимаю <a class="checkbox__link ul" href="/local/templates/cem/assets/documents/privacy-policy.pdf" target="_blank" rel="noopener">Политику конфиденциальности</a></span></label><p class="field__error" id="clinic-book-consent-error" hidden></p></div></div>
                 </div>
                 <p class="form__error" data-form-error role="alert" hidden></p>
               </form>
@@ -761,5 +761,5 @@
   </template>
 
 
-<script src="/local/templates/cem/v12/js/pages/clinic.js?v=karaoke-20261221-1" defer></script>
+<script src="/local/templates/cem/v12/js/pages/clinic.js?v=booking-success-1" defer></script>
 </body></html>

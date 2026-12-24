@@ -2545,3 +2545,17 @@
 .page-clinic .cl-book .cl-field .field__control:placeholder-shown:not(:focus) + .field__label { top:50%; transform:translateY(-50%); }
 .page-clinic .cl-book .cl-field .field__control:focus + .field__label,
 .page-clinic .cl-book .cl-field .field__control:not(:placeholder-shown) + .field__label { top:8px; transform:scale(.67); }
+
+.cl-book__grid { position:relative; }
+.cl-book__grid .cl-book__form.form--sent { position:static; }
+.cl-book__grid:has(.form--sent) .cl-book__intro,
+.cl-book:has(.form--sent) .cl-book__topics { visibility:hidden; }
+.cl-book__grid .form-success {
+  border-radius:inherit; border-radius:3.3cqw 3.3cqw 0 3.3cqw;
+  background:linear-gradient(115deg,#465cad,#4377b4 60%,#62afd0);
+  color:white; padding:24px; gap:8px;
+}
+.cl-book__grid .form-success__title { font-size:clamp(28px,3.2cqw,52px); line-height:1.12; color:white; }
+.cl-book__grid .form-success__text { color:white; font-size:18px; line-height:1.45; }
+.cl-book__grid .form-success__icon { background:rgba(255,255,255,.18); }
+.cl-book__grid .form-success__again { margin-top:10px; padding:12px 24px; border-radius:999px; background:white; color:#405aa6; }
