@@ -101,14 +101,7 @@
     const panel = form.querySelector('.form-success');
     if (!panel || panel.dataset.clReady) return;
     panel.dataset.clReady = "true";
-    panel.querySelector('.form-success__title').classList.add('cl-book__title');
-    panel.querySelector('.form-success__icon').innerHTML =
-      '<svg viewBox="0 0 64 64" aria-hidden="true" fill="none">' +
-      '<circle class="cl-sent-ring" cx="32" cy="32" r="28" pathLength="1"/>' +
-      '<path class="cl-sent-tick" d="M17 33 27 43 48 20" pathLength="1"/></svg>';
-    panel.querySelector('.form-success__title').textContent = 'Спасибо за сообщение!';
-    panel.querySelector('.form-success__text').textContent = 'Мы с вами свяжемся.';
-    panel.querySelector('[data-form-again]').textContent = 'Отправить ещё сообщение';
+    panel.replaceChildren(document.getElementById('clinic-sent-content').content.cloneNode(true));
   }).observe(form, { childList:true, attributes:true, subtree:true, attributeFilter:['aria-busy','class'] });
 })();
 
