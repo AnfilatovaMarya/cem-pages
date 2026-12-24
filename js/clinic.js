@@ -106,3 +106,22 @@
     panel.querySelector('[data-form-again]').textContent = 'Отправить ещё сообщение';
   }).observe(form, { childList:true, attributes:true, subtree:true, attributeFilter:['aria-busy','class'] });
 })();
+
+(function () {
+  const form = document.querySelector('#clinic-request[data-cl-demo]');
+  if (!form) return;
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (form.classList.contains('form--sent')) return;
+    const panel = document.getElementById('form-success').content.firstElementChild.cloneNode(true);
+    form.classList.add('form--sent');
+    form.append(panel);
+    panel.focus({preventScroll:true});
+    panel.querySelector('[data-form-again]').addEventListener('click', () => {
+      form.reset();
+      panel.remove();
+      form.classList.remove('form--sent');
+      form.querySelector('[name="name"]').focus();
+    });
+  });
+})();

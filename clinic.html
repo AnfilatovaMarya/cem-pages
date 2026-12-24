@@ -382,13 +382,13 @@
                 <h2 class="cl-book__title" id="cl-book-title" data-cl-karaoke>Не знаете с&nbsp;чего начать?<br>Расскажите нам, что вас<br>интересует, мы поможем найти<br>нужного специалиста</h2>
                 
               </div>
-              <form id="clinic-request" class="form cl-book__form" data-form novalidate action="https://alliancefit.online/api/request/" method="post" aria-labelledby="cl-book-title"><input type="hidden" name="sessid" value=""><!-- sessid подставляет Bitrix -->
+              <form id="clinic-request" class="form cl-book__form" data-cl-demo novalidate action="https://alliancefit.online/api/request/" method="post" aria-labelledby="cl-book-title"><input type="hidden" name="sessid" value=""><!-- sessid подставляет Bitrix -->
                 <input type="hidden" name="clinic" value="Три поколения">
                 <div class="visually-hidden" aria-hidden="true" inert><label for="clinic-book-hp">Оставьте это поле пустым</label><input id="clinic-book-hp" name="cem_hp" type="text" tabindex="-1" autocomplete="off"></div>
                 
                 <div class="cl-book__fields">
                   <div class="cl-book__pair"><span class="field cl-field cl-field--name"><input class="field__control" id="clinic-book-name" name="name" type="text" autocomplete="name" required placeholder=" " aria-describedby="clinic-book-name-error" maxlength="100"><label class="field__label" for="clinic-book-name">Имя<span class="cl-field__req" aria-hidden="true">*</span></label><span class="field__error" id="clinic-book-name-error" hidden></span></span></div>
-                  <div class="cl-book__pair"><span class="field cl-field cl-field--phone"><input class="field__control" id="clinic-book-phone" name="phone" type="tel" autocomplete="tel" required inputmode="tel" data-phone-mask placeholder=" " aria-describedby="clinic-book-phone-error"><label class="field__label" for="clinic-book-phone">Телефон<span class="cl-field__req" aria-hidden="true">*</span></label><span class="field__error" id="clinic-book-phone-error" hidden></span></span></div>
+                  <div class="cl-book__pair"><span class="field cl-field cl-field--phone"><input class="field__control" id="clinic-book-phone" name="phone" type="tel" autocomplete="tel" required inputmode="tel"  placeholder=" " aria-describedby="clinic-book-phone-error"><label class="field__label" for="clinic-book-phone">Телефон<span class="cl-field__req" aria-hidden="true">*</span></label><span class="field__error" id="clinic-book-phone-error" hidden></span></span></div>
                 </div>
                 <div class="cl-book__row">
                   <button class="btn btn--primary cl-btn cl-book__submit" type="submit" data-loading-text="Отправляем…">Записаться</button>
@@ -756,5 +756,5 @@
   </template>
 
 
-<script src="js/clinic.js?v=booking-network-2" defer></script>
+<script src="js/clinic.js?v=booking-demo-3" defer></script>
 </body></html>
