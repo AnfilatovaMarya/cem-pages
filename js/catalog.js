@@ -11,7 +11,12 @@
     const matches = additional[index].filter(item => item.startsWith(letter));
     document.getElementById(id).replaceChildren(...(matches.length ? matches : ['Список пока не заполнен']).map(text => {
       const row = document.createElement('li');
-      row.textContent = text;
+      if (matches.length) {
+        const link = document.createElement('a');
+        link.href = 'https://ru.wikipedia.org/wiki/Служебная:Поиск?search=' + encodeURIComponent(text);
+        link.textContent = text;
+        row.append(link);
+      } else row.textContent = text;
       return row;
     }));
   });
